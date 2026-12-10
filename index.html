@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Palavras que Aproximam — Sicredi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F3EFE2;
+      --bg-card: #FFFFFF;
+      --text-primary: #1F2937;
+      --text-secondary: #5C6470;
+      --border-soft: #E2DFD5;
+      --sicredi-green: #3FA110;
+      --sicredi-dark: #14532D;
+      --sicredi-forest: #0B3B24;
+      --accent-gold: #C8A153;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cabeçalho preparado para receber o novo logo */
+    .header-brand {
+      text-align: center;
+      padding: 8px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #header-logo-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.1rem;
+      line-height: 0.9;
+      color: var(--sicredi-forest);
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      user-select: none;
+    }
+
+    .hero-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .sicredi-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sicredi-wordmark {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.04em;
+      color: var(--sicredi-green);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4B5563;
+      border-top: 1px solid #C9C3B2;
+      padding-top: 3px;
+    }
+
+    /* Cards Principais */
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(20, 40, 29, 0.05);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #18221D;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Formulário */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #27322C;
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      color: #18221D;
+      background: #FFFFFF;
+      border: 1.5px solid #D5D2C8;
+      border-radius: 12px;
+      padding: 13px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--sicredi-green);
+      box-shadow: 0 0 0 3px rgba(63, 161, 16, 0.14);
+    }
+
+    .form-textarea {
+      min-height: 126px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #7A828E;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grade 2x2 (2 pares) de Seleção de Modelos */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .theme-option {
+      background: #F8F6F0;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 10px 10px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-option.active {
+      border-color: var(--sicredi-dark);
+      background: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(11, 59, 36, 0.12);
+    }
+
+    .theme-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 9px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 6px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .thumb-verde {
+      background: linear-gradient(165deg, #0E4D2E 0%, #082F1B 100%);
+      color: #E5C57B;
+    }
+
+    .thumb-classico {
+      background: #F5F1E3;
+      color: #14532D;
+      border: 1.5px solid #2A6F37;
+    }
+
+    .thumb-natalino {
+      background: radial-gradient(circle at top, #F9F3E3 45%, #E7D8B9 100%);
+      color: #14532D;
+      border: 1.5px solid #C8A153;
+    }
+
+    .thumb-dourado {
+      background: linear-gradient(165deg, #1B4D3E 0%, #103227 100%);
+      color: #F3D999;
+      border: 1.5px solid #C8A153;
+    }
+
+    .thumb-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.15rem;
+      line-height: 0.9;
+      text-align: center;
+    }
+
+    .thumb-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .theme-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #27322C;
+      text-align: center;
+    }
+
+    /* Prévia do Cartão */
+    .preview-wrapper {
+      background: #F7F4EC;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    #cardCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(10, 35, 20, 0.16);
+      display: block;
+    }
+
+    /* Botões de Ação */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--sicredi-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+      background-color: #0B3B24;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: #FFFFFF;
+      color: var(--sicredi-dark);
+      border: 1.5px solid #C8D3CD;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F4F7F5;
+      border-color: var(--sicredi-dark);
+    }
+
+    .helper-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      line-height: 1.48;
+    }
+
+    /* Rodapé */
+    .app-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6B7280;
+      padding: 4px 10px 8px;
+      line-height: 1.55;
+    }
+
+    .dev-signature {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #6B7280;
+    }
+
+    .dev-signature a {
+      color: var(--sicredi-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .dev-signature a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #14532D;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <!-- Cabeçalho Institucional (pronto para receber o novo logo) -->
+    <header class="header-brand">
+      <div id="header-logo-container">
+        <h1 class="hero-script">Palavras</h1>
+        <div class="hero-subrow">
+          <div class="sicredi-lockup" aria-label="Sicredi">
+            <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(50,50)">
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(0)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(45)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(90)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(135)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(180)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(225)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(270)" />
+                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(315)" />
+              </g>
+            </svg>
+            <span class="sicredi-wordmark">Sicredi</span>
+          </div>
+          <span class="hero-subtitle">QUE APROXIMAM</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Etapa 1: Formulário e Escolha de Modelo (4 cartões em 2 pares) -->
+    <section class="section-card">
+      <h2 class="section-title">Escreva seu cartão</h2>
+      <p class="section-desc">Preencha os campos abaixo. Seu cartão é atualizado abaixo em tempo real.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="inputRecipient">Para quem é a mensagem?</label>
+        <input
+          type="text"
+          id="inputRecipient"
+          class="form-input"
+          maxlength="45"
+          value="Alguém especial"
+          placeholder="Ex.: Família Silva, Maria..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inputMessage">Sua mensagem de Natal</label>
+        <textarea
+          id="inputMessage"
+          class="form-textarea"
+          maxlength="350"
+          placeholder="Escreva sua mensagem de Natal..."
+        >Que neste Natal a gente encontre mais motivos para estar perto, mais tempo para ouvir e mais palavras para demonstrar o que realmente importa.</textarea>
+        <div class="char-counter" id="charCounter">142/350 caracteres</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inputSignature">Sua assinatura</label>
+        <input
+          type="text"
+          id="inputSignature"
+          class="form-input"
+          maxlength="45"
+          value="Com carinho"
+          placeholder="Ex.: Com carinho, João"
+        />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">Escolha um modelo</label>
+        <div class="themes-grid" role="radiogroup" aria-label="Modelos de cartão">
+          <!-- Par 1 -->
+          <button type="button" class="theme-option active" data-theme="verde" aria-checked="true">
+            <div class="theme-thumb thumb-verde" id="thumb-verde">
+              <span class="thumb-script">Boas<br/>festas</span>
+              <span class="thumb-dot"></span>
+            </div>
+            <span class="theme-name">Modelo 1</span>
+          </button>
+
+          <button type="button" class="theme-option" data-theme="classico" aria-checked="false">
+            <div class="theme-thumb thumb-classico" id="thumb-classico">
+              <span class="thumb-script">Boas<br/>festas</span>
+              <span class="thumb-dot"></span>
+            </div>
+            <span class="theme-name">Modelo 2</span>
+          </button>
+
+          <!-- Par 2 -->
+          <button type="button" class="theme-option" data-theme="natalino" aria-checked="false">
+            <div class="theme-thumb thumb-natalino" id="thumb-natalino">
+              <span class="thumb-script">Boas<br/>festas</span>
+              <span class="thumb-dot"></span>
+            </div>
+            <span class="theme-name">Modelo 3</span>
+          </button>
+
+          <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
+            <div class="theme-thumb thumb-dourado" id="thumb-dourado">
+              <span class="thumb-script">Boas<br/>festas</span>
+              <span class="theme-dot"></span>
+            </div>
+            <span class="theme-name">Modelo 4</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etapa 2: Prévia e Compartilhamento -->
+    <section class="section-card">
+      <h2 class="section-title">Seu cartão</h2>
+      <p class="section-desc">Prévia da arte que você poderá salvar e enviar.</p>
+
+      <div class="preview-wrapper">
+        <canvas id="cardCanvas" width="900" height="1200"></canvas>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn-primary" id="btnShareWhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.26h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.91 9.903 9.903 0 0 0 12.031 2Zm5.816 14.274c-.246.693-1.43 1.326-1.986 1.408-.512.076-1.158.108-1.869-.117-.432-.137-.986-.32-1.695-.626-2.982-1.287-4.929-4.291-5.078-4.49-.148-.199-1.213-1.613-1.213-3.077 0-1.464.767-2.184 1.039-2.482.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.511.247.595.841 2.054.915 2.203.074.149.124.323.025.521-.099.199-.149.323-.297.496-.149.174-.312.388-.446.521-.148.149-.303.31-.13.608.173.298.769 1.269 1.651 2.055 1.135 1.012 2.092 1.326 2.389 1.475.297.149.47.124.644-.074.173-.199.742-.867.94-1.165.198-.298.396-.248.668-.149.272.099 1.732.817 2.029.966.297.149.495.223.569.347.074.124.074.719-.172 1.412Z"/>
+          </svg>
+          Compartilhar pelo WhatsApp
+        </button>
+
+        <button type="button" class="btn-secondary" id="btnDownloadPng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Baixar imagem PNG
+        </button>
+      </div>
+
+      <p class="helper-note">
+        No celular, o botão compartilha o PNG e tenta incluir sua mensagem como legenda. Se o WhatsApp não aceitar a legenda, o cartão ainda mostrará seu texto na própria imagem.
+      </p>
+    </section>
+
+    <!-- Rodapé Institucional -->
+    <footer class="app-footer">
+      Uma iniciativa Sicredi. No desktop, o cartão é codificado no link e pode ser lido por quem o receber; não inclua dados sensíveis. Esta ferramenta não armazena mensagens em banco de dados.
+      <div class="dev-signature">
+        Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noopener noreferrer">CS Code Solutions</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const canvas = document.getElementById('cardCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const inputRecipient = document.getElementById('inputRecipient');
+    const inputMessage = document.getElementById('inputMessage');
+    const inputSignature = document.getElementById('inputSignature');
+    const charCounter = document.getElementById('charCounter');
+    const themeButtons = document.querySelectorAll('.theme-option');
+    const btnShareWhatsApp = document.getElementById('btnShareWhatsApp');
+    const btnDownloadPng = document.getElementById('btnDownloadPng');
+    const toastEl = document.getElementById('toast');
+
+    let currentTheme = 'verde';
+
+    // Configuração modular dos 4 cartões (pronta para receber as 4 imagens finais via imageSrc)
+    const CARD_THEMES = {
+      verde: {
+        name: 'Modelo 1',
+        imageSrc: '', // Adicione o caminho/URL da imagem 1 aqui
+        textColor: '#F4F6F4',
+        recipientColor: '#FFFFFF',
+        signatureColor: '#E5C57B',
+        showDefaultHeader: true,
+        showDefaultFooterLogo: true,
+        textCenterY: 635
+      },
+      classico: {
+        name: 'Modelo 2',
+        imageSrc: '', // Adicione o caminho/URL da imagem 2 aqui
+        textColor: '#1E2923',
+        recipientColor: '#14532D',
+        signatureColor: '#14532D',
+        showDefaultHeader: true,
+        showDefaultFooterLogo: true,
+        textCenterY: 635
+      },
+      natalino: {
+        name: 'Modelo 3',
+        imageSrc: '', // Adicione o caminho/URL da imagem 3 aqui
+        textColor: '#1E2923',
+        recipientColor: '#14532D',
+        signatureColor: '#8B1E24',
+        showDefaultHeader: true,
+        showDefaultFooterLogo: true,
+        textCenterY: 635
+      },
+      dourado: {
+        name: 'Modelo 4',
+        imageSrc: '', // Adicione o caminho/URL da imagem 4 aqui
+        textColor: '#F9F6EE',
+        recipientColor: '#F3D999',
+        signatureColor: '#F3D999',
+        showDefaultHeader: true,
+        showDefaultFooterLogo: true,
+        textCenterY: 635
+      }
+    };
+
+    const loadedImages = {};
+
+    function preloadThemeImages() {
+      Object.entries(CARD_THEMES).forEach(([key, cfg]) => {
+        if (cfg.imageSrc) {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            loadedImages[key] = img;
+            const thumb = document.getElementById(`thumb-${key}`);
+            if (thumb) {
+              thumb.style.backgroundImage = `url('${cfg.imageSrc}')`;
+              thumb.innerHTML = '';
+            }
+            if (currentTheme === key) renderCard();
+          };
+          img.src = cfg.imageSrc;
+        }
+      });
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3000);
+    }
+
+    function loadFromUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('para')) inputRecipient.value = params.get('para').slice(0, 45);
+      if (params.has('msg')) inputMessage.value = params.get('msg').slice(0, 350);
+      if (params.has('ass')) inputSignature.value = params.get('ass').slice(0, 45);
+      if (params.has('tema') && CARD_THEMES[params.get('tema')]) {
+        currentTheme = params.get('tema');
+        themeButtons.forEach(btn => {
+          const active = btn.dataset.theme === currentTheme;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+      }
+    }
+
+    function updateCounter() {
+      charCounter.textContent = `${inputMessage.value.length}/350 caracteres`;
+    }
+
+    function drawSicrediPinwheel(ctx, cx, cy, radius, lightColor, darkColor) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 4);
+        ctx.beginPath();
+        ctx.moveTo(-radius * 0.08, -radius * 0.28);
+        ctx.bezierCurveTo(
+          -radius * 0.24, -radius * 0.58,
+          -radius * 0.12, -radius * 0.92,
+          radius * 0.18, -radius * 0.96
+        );
+        ctx.bezierCurveTo(
+          radius * 0.08, -radius * 0.66,
+          radius * 0.12, -radius * 0.42,
+          radius * 0.04, -radius * 0.24
+        );
+        ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? lightColor : darkColor;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawSicrediLogoOnCanvas(ctx, centerX, centerY, isDarkBg) {
+      ctx.save();
+      const pinwheelRadius = 26;
+      const logoOffset = -72;
+      drawSicrediPinwheel(
+        ctx,
+        centerX + logoOffset,
+        centerY - 2,
+        pinwheelRadius,
+        isDarkBg ? '#84CC16' : '#3FA110',
+        isDarkBg ? '#FFFFFF' : '#14532D'
+      );
+
+      ctx.font = 'italic 700 38px Inter, sans-serif';
+      ctx.fillStyle = isDarkBg ? '#FFFFFF' : '#3FA110';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Sicredi', centerX + logoOffset + 34, centerY);
+      ctx.restore();
+    }
+
+    function drawFestiveHeader(ctx, width, accentColor) {
+      ctx.save();
+      ctx.fillStyle = accentColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '400 132px "Great Vibes", cursive';
+      ctx.fillText('Boas', width / 2 - 28, 225);
+      ctx.fillText('festas', width / 2 + 24, 330);
+
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(width / 2 + 75, 220);
+      ctx.quadraticCurveTo(width / 2 + 135, 195, width / 2 + 165, 165);
+      ctx.stroke();
+
+      const berries = [
+        [width / 2 + 115, 198],
+        [width / 2 + 142, 182],
+        [width / 2 + 128, 212],
+        [width / 2 - 110, 315],
+        [width / 2 - 128, 300]
+      ];
+      berries.forEach(([bx, by]) => {
+        ctx.beginPath();
+        ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawThemeBackground(ctx, width, height, theme) {
+      ctx.clearRect(0, 0, width, height);
+
+      if (loadedImages[theme]) {
+        ctx.drawImage(loadedImages[theme], 0, 0, width, height);
+        return;
+      }
+
+      if (theme === 'verde') {
+        const grad = ctx.createLinearGradient(0, 0, 0, height);
+        grad.addColorStop(0, '#0E4D2E');
+        grad.addColorStop(1, '#072917');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = 'rgba(229, 197, 123, 0.25)';
+        for (let i = 0; i < 36; i++) {
+          const sx = ((i * 197) % (width - 80)) + 40;
+          const sy = ((i * 131) % 380) + 30;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3) + 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawFestiveHeader(ctx, width, '#E5C57B');
+        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, true);
+      } else if (theme === 'classico') {
+        ctx.fillStyle = '#F5F1E3';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = '#1E5B31';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(38, 38, width - 76, height - 76);
+
+        ctx.strokeStyle = '#C8A153';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(50, 50, width - 100, height - 100);
+
+        drawFestiveHeader(ctx, width, '#14532D');
+        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, false);
+      } else if (theme === 'natalino') {
+        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+        bgGrad.addColorStop(0, '#1B4D2E');
+        bgGrad.addColorStop(0.5, '#8B1E24');
+        bgGrad.addColorStop(1, '#14532D');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const lights = [
+          [90, 75, '#FACC15'], [210, 55, '#F87171'], [340, 80, '#FDE047'],
+          [560, 65, '#FACC15'], [710, 85, '#4ADE80'], [815, 60, '#FDE047'],
+          [110, 1130, '#FDE047'], [280, 1145, '#F87171'], [630, 1140, '#FACC15'],
+          [790, 1125, '#4ADE80']
+        ];
+        lights.forEach(([lx, ly, color]) => {
+          const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 48);
+          glow.addColorStop(0, color);
+          glow.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 48, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = 'rgba(250, 246, 236, 0.96)';
+        ctx.beginPath();
+        ctx.roundRect(64, 385, width - 128, height - 465, 22);
+        ctx.fill();
+
+        drawFestiveHeader(ctx, width, '#F7E7C4');
+        drawSicrediLogoOnCanvas(ctx, width / 2, height - 135, false);
+      } else if (theme === 'dourado') {
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#1B4D3E');
+        grad.addColorStop(1, '#0F2E24');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(42, 42, width - 84, height - 84);
+
+        drawFestiveHeader(ctx, width, '#F3D999');
+        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, true);
+      }
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const paragraphs = text.split('\n');
+      const lines = [];
+
+      paragraphs.forEach(paragraph => {
+        const words = paragraph.split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push('');
+          return;
+        }
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const testLine = currentLine + ' ' + words[i];
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            lines.push(currentLine);
+            currentLine = words[i];
+          }
+        }
+        lines.push(currentLine);
+      });
+
+      return lines;
+    }
+
+    function renderCard() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.verde;
+
+      drawThemeBackground(ctx, width, height, currentTheme);
+
+      const recipient = inputRecipient.value.trim() || 'Alguém especial';
+      const message = inputMessage.value.trim() || 'Desejo um Natal repleto de luz, saúde e momentos inesquecíveis.';
+      const signature = inputSignature.value.trim() || 'Com carinho';
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const maxTextWidth = 650;
+      ctx.font = '400 33px "Lora", Georgia, serif';
+      const lines = wrapText(ctx, message, maxTextWidth);
+      const lineHeight = 48;
+
+      const totalBlockHeight = 52 + lines.length * lineHeight + 56;
+      const centerAnchorY = themeCfg.textCenterY || 635;
+      let startY = centerAnchorY - totalBlockHeight / 2;
+
+      if (startY < 415) startY = 415;
+
+      // Destinatário
+      ctx.font = '700 32px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.recipientColor;
+      ctx.fillText(`Para ${recipient},`, width / 2, startY);
+
+      // Mensagem
+      ctx.font = '400 32px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.textColor;
+      let cursorY = startY + 62;
+      lines.forEach(line => {
+        ctx.fillText(line, width / 2, cursorY);
+        cursorY += lineHeight;
+      });
+
+      // Assinatura
+      ctx.font = 'italic 400 31px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.signatureColor;
+      ctx.fillText(signature, width / 2, cursorY + 24);
+
+      ctx.restore();
+    }
+
+    // Eventos de entrada
+    [inputRecipient, inputMessage, inputSignature].forEach(el => {
+      el.addEventListener('input', () => {
+        updateCounter();
+        renderCard();
+      });
+    });
+
+    // Seleção de modelo (grade 2x2)
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        themeButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+        currentTheme = btn.dataset.theme;
+        renderCard();
+      });
+    });
+
+    // Baixar PNG
+    btnDownloadPng.addEventListener('click', () => {
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'cartao-natal-sicredi.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Cartão PNG salvo com sucesso!');
+      }, 'image/png');
+    });
+
+    // Compartilhar no WhatsApp
+    btnShareWhatsApp.addEventListener('click', async () => {
+      const recipient = inputRecipient.value.trim() || 'Alguém especial';
+      const message = inputMessage.value.trim();
+      const signature = inputSignature.value.trim();
+
+      const shareUrl = new URL(window.location.href.split('?')[0]);
+      shareUrl.searchParams.set('para', recipient);
+      shareUrl.searchParams.set('msg', message);
+      shareUrl.searchParams.set('ass', signature);
+      shareUrl.searchParams.set('tema', currentTheme);
+
+      const captionText = `🎄 *Palavras que Aproximam — Sicredi*\n\nPara ${recipient},\n${message}\n_${signature}_`;
+
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], 'cartao-natal-sicredi.png', { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Cartão de Natal Sicredi',
+              text: captionText
+            });
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
+        const waText = encodeURIComponent(`${captionText}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`);
+        window.open(`https://api.whatsapp.com/send?text=${waText}`, '_blank', 'noopener,noreferrer');
+      }, 'image/png');
+    });
+
+    // Inicialização
+    loadFromUrlParams();
+    updateCounter();
+    preloadThemeImages();
+    document.fonts.ready.then(() => {
+      renderCard();
+    });
+    renderCard();
+  </script>
+</body>
+</html>
