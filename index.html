@@ -6,18 +6,15 @@
   <title>Palavras que Aproximam — Sicredi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #F3EFE2;
       --bg-card: #FFFFFF;
       --text-primary: #1F2937;
       --text-secondary: #5C6470;
-      --border-soft: #E2DFD5;
       --sicredi-green: #3FA110;
       --sicredi-dark: #14532D;
-      --sicredi-forest: #0B3B24;
-      --accent-gold: #C8A153;
     }
 
     * {
@@ -36,7 +33,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 36px;
+      padding: 18px 16px 36px;
     }
 
     .app-container {
@@ -47,64 +44,22 @@
       gap: 20px;
     }
 
-    /* Cabeçalho preparado para receber o novo logo */
-    .header-brand {
-      text-align: center;
-      padding: 8px 4px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    #header-logo-container {
+    /* Cabeçalho substituído inteiramente por logop.png */
+    .header-logo-only {
       width: 100%;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 4.1rem;
-      line-height: 0.9;
-      color: var(--sicredi-forest);
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      user-select: none;
-    }
-
-    .hero-subrow {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 2px;
-      flex-wrap: wrap;
-    }
-
-    .sicredi-lockup {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      padding: 4px 0;
     }
 
-    .sicredi-wordmark {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.04em;
-      color: var(--sicredi-green);
-      font-style: italic;
-    }
-
-    .hero-subtitle {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #4B5563;
-      border-top: 1px solid #C9C3B2;
-      padding-top: 3px;
+    .header-logo-img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* Cards Principais */
@@ -176,7 +131,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Grade 2x2 (2 pares) de Seleção de Modelos */
+    /* Grade 2x2 (2 pares) com miniaturas reais das 4 imagens */
     .themes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -188,19 +143,19 @@
       background: #F8F6F0;
       border: 2px solid transparent;
       border-radius: 14px;
-      padding: 10px 10px 11px;
+      padding: 9px 9px 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.2s ease;
     }
 
     .theme-option.active {
       border-color: var(--sicredi-dark);
       background: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(11, 59, 36, 0.12);
+      box-shadow: 0 6px 14px rgba(11, 59, 36, 0.14);
     }
 
     .theme-thumb {
@@ -208,57 +163,21 @@
       aspect-ratio: 3 / 4;
       border-radius: 9px;
       overflow: hidden;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 6px 8px;
+      background-color: #E8E4D8;
       border: 1px solid rgba(0, 0, 0, 0.08);
-      background-size: cover;
-      background-position: center;
     }
 
-    .thumb-verde {
-      background: linear-gradient(165deg, #0E4D2E 0%, #082F1B 100%);
-      color: #E5C57B;
-    }
-
-    .thumb-classico {
-      background: #F5F1E3;
-      color: #14532D;
-      border: 1.5px solid #2A6F37;
-    }
-
-    .thumb-natalino {
-      background: radial-gradient(circle at top, #F9F3E3 45%, #E7D8B9 100%);
-      color: #14532D;
-      border: 1.5px solid #C8A153;
-    }
-
-    .thumb-dourado {
-      background: linear-gradient(165deg, #1B4D3E 0%, #103227 100%);
-      color: #F3D999;
-      border: 1.5px solid #C8A153;
-    }
-
-    .thumb-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.15rem;
-      line-height: 0.9;
-      text-align: center;
-    }
-
-    .thumb-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.85;
+    .theme-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .theme-name {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #27322C;
       text-align: center;
@@ -397,32 +316,16 @@
 </head>
 <body>
   <main class="app-container">
-    <!-- Cabeçalho Institucional (pronto para receber o novo logo) -->
-    <header class="header-brand">
-      <div id="header-logo-container">
-        <h1 class="hero-script">Palavras</h1>
-        <div class="hero-subrow">
-          <div class="sicredi-lockup" aria-label="Sicredi">
-            <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(50,50)">
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(0)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(45)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(90)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(135)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(180)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(225)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#3FA110" transform="rotate(270)" />
-                <path d="M-4,-14 C-12,-28 -6,-44 8,-46 C4,-32 6,-20 2,-12 Z" fill="#14532D" transform="rotate(315)" />
-              </g>
-            </svg>
-            <span class="sicredi-wordmark">Sicredi</span>
-          </div>
-          <span class="hero-subtitle">QUE APROXIMAM</span>
-        </div>
-      </div>
+    <!-- Cabeçalho substituído inteiramente por logop.png -->
+    <header class="header-logo-only">
+      <img
+        src="logop.png"
+        alt="Palavras que Aproximam — Sicredi"
+        class="header-logo-img"
+      />
     </header>
 
-    <!-- Etapa 1: Formulário e Escolha de Modelo (4 cartões em 2 pares) -->
+    <!-- Etapa 1: Formulário e Escolha de Modelo (4 cartões em 2 pares com miniaturas) -->
     <section class="section-card">
       <h2 class="section-title">Escreva seu cartão</h2>
       <p class="section-desc">Preencha os campos abaixo. Seu cartão é atualizado abaixo em tempo real.</p>
@@ -466,37 +369,33 @@
         <label class="form-label">Escolha um modelo</label>
         <div class="themes-grid" role="radiogroup" aria-label="Modelos de cartão">
           <!-- Par 1 -->
-          <button type="button" class="theme-option active" data-theme="verde" aria-checked="true">
-            <div class="theme-thumb thumb-verde" id="thumb-verde">
-              <span class="thumb-script">Boas<br/>festas</span>
-              <span class="thumb-dot"></span>
+          <button type="button" class="theme-option active" data-theme="azul" aria-checked="true">
+            <div class="theme-thumb">
+              <img src="04_cartao_azul.png" alt="Cartão Azul" />
             </div>
-            <span class="theme-name">Modelo 1</span>
+            <span class="theme-name">Azul</span>
           </button>
 
-          <button type="button" class="theme-option" data-theme="classico" aria-checked="false">
-            <div class="theme-thumb thumb-classico" id="thumb-classico">
-              <span class="thumb-script">Boas<br/>festas</span>
-              <span class="thumb-dot"></span>
+          <button type="button" class="theme-option" data-theme="vermelho" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="03_cartao_vermelho.png" alt="Cartão Vermelho" />
             </div>
-            <span class="theme-name">Modelo 2</span>
+            <span class="theme-name">Vermelho</span>
           </button>
 
           <!-- Par 2 -->
-          <button type="button" class="theme-option" data-theme="natalino" aria-checked="false">
-            <div class="theme-thumb thumb-natalino" id="thumb-natalino">
-              <span class="thumb-script">Boas<br/>festas</span>
-              <span class="thumb-dot"></span>
+          <button type="button" class="theme-option" data-theme="verde" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="02_cartao_verde.png" alt="Cartão Verde" />
             </div>
-            <span class="theme-name">Modelo 3</span>
+            <span class="theme-name">Verde</span>
           </button>
 
           <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
-            <div class="theme-thumb thumb-dourado" id="thumb-dourado">
-              <span class="thumb-script">Boas<br/>festas</span>
-              <span class="theme-dot"></span>
+            <div class="theme-thumb">
+              <img src="file_00000000bda0620eef1d5e65287d6e19.png" alt="Cartão Dourado" />
             </div>
-            <span class="theme-name">Modelo 4</span>
+            <span class="theme-name">Dourado</span>
           </button>
         </div>
       </div>
@@ -558,49 +457,44 @@
     const btnDownloadPng = document.getElementById('btnDownloadPng');
     const toastEl = document.getElementById('toast');
 
-    let currentTheme = 'verde';
+    let currentTheme = 'azul';
 
-    // Configuração modular dos 4 cartões (pronta para receber as 4 imagens finais via imageSrc)
     const CARD_THEMES = {
-      verde: {
-        name: 'Modelo 1',
-        imageSrc: '', // Adicione o caminho/URL da imagem 1 aqui
-        textColor: '#F4F6F4',
+      azul: {
+        name: 'Azul',
+        imageSrc: '04_cartao_azul.png',
+        fallbackBg: '#0B2545',
         recipientColor: '#FFFFFF',
+        textColor: '#F3F6FA',
         signatureColor: '#E5C57B',
-        showDefaultHeader: true,
-        showDefaultFooterLogo: true,
-        textCenterY: 635
+        textCenterY: 620
       },
-      classico: {
-        name: 'Modelo 2',
-        imageSrc: '', // Adicione o caminho/URL da imagem 2 aqui
-        textColor: '#1E2923',
+      vermelho: {
+        name: 'Vermelho',
+        imageSrc: '03_cartao_vermelho.png',
+        fallbackBg: '#7A1C20',
+        recipientColor: '#FFFFFF',
+        textColor: '#FFF7F2',
+        signatureColor: '#F5D68A',
+        textCenterY: 620
+      },
+      verde: {
+        name: 'Verde',
+        imageSrc: '02_cartao_verde.png',
+        fallbackBg: '#14532D',
         recipientColor: '#14532D',
+        textColor: '#1E2923',
         signatureColor: '#14532D',
-        showDefaultHeader: true,
-        showDefaultFooterLogo: true,
-        textCenterY: 635
-      },
-      natalino: {
-        name: 'Modelo 3',
-        imageSrc: '', // Adicione o caminho/URL da imagem 3 aqui
-        textColor: '#1E2923',
-        recipientColor: '#14532D',
-        signatureColor: '#8B1E24',
-        showDefaultHeader: true,
-        showDefaultFooterLogo: true,
-        textCenterY: 635
+        textCenterY: 620
       },
       dourado: {
-        name: 'Modelo 4',
-        imageSrc: '', // Adicione o caminho/URL da imagem 4 aqui
-        textColor: '#F9F6EE',
-        recipientColor: '#F3D999',
-        signatureColor: '#F3D999',
-        showDefaultHeader: true,
-        showDefaultFooterLogo: true,
-        textCenterY: 635
+        name: 'Dourado',
+        imageSrc: 'file_00000000bda0620eef1d5e65287d6e19.png',
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#8A6722',
+        textCenterY: 620
       }
     };
 
@@ -608,20 +502,14 @@
 
     function preloadThemeImages() {
       Object.entries(CARD_THEMES).forEach(([key, cfg]) => {
-        if (cfg.imageSrc) {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => {
-            loadedImages[key] = img;
-            const thumb = document.getElementById(`thumb-${key}`);
-            if (thumb) {
-              thumb.style.backgroundImage = `url('${cfg.imageSrc}')`;
-              thumb.innerHTML = '';
-            }
-            if (currentTheme === key) renderCard();
-          };
-          img.src = cfg.imageSrc;
-        }
+        const img = new Image();
+        img.onload = () => {
+          loadedImages[key] = img;
+          if (currentTheme === key) {
+            renderCard();
+          }
+        };
+        img.src = cfg.imageSrc;
       });
     }
 
@@ -653,170 +541,6 @@
       charCounter.textContent = `${inputMessage.value.length}/350 caracteres`;
     }
 
-    function drawSicrediPinwheel(ctx, cx, cy, radius, lightColor, darkColor) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      for (let i = 0; i < 8; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI) / 4);
-        ctx.beginPath();
-        ctx.moveTo(-radius * 0.08, -radius * 0.28);
-        ctx.bezierCurveTo(
-          -radius * 0.24, -radius * 0.58,
-          -radius * 0.12, -radius * 0.92,
-          radius * 0.18, -radius * 0.96
-        );
-        ctx.bezierCurveTo(
-          radius * 0.08, -radius * 0.66,
-          radius * 0.12, -radius * 0.42,
-          radius * 0.04, -radius * 0.24
-        );
-        ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? lightColor : darkColor;
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    function drawSicrediLogoOnCanvas(ctx, centerX, centerY, isDarkBg) {
-      ctx.save();
-      const pinwheelRadius = 26;
-      const logoOffset = -72;
-      drawSicrediPinwheel(
-        ctx,
-        centerX + logoOffset,
-        centerY - 2,
-        pinwheelRadius,
-        isDarkBg ? '#84CC16' : '#3FA110',
-        isDarkBg ? '#FFFFFF' : '#14532D'
-      );
-
-      ctx.font = 'italic 700 38px Inter, sans-serif';
-      ctx.fillStyle = isDarkBg ? '#FFFFFF' : '#3FA110';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Sicredi', centerX + logoOffset + 34, centerY);
-      ctx.restore();
-    }
-
-    function drawFestiveHeader(ctx, width, accentColor) {
-      ctx.save();
-      ctx.fillStyle = accentColor;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = '400 132px "Great Vibes", cursive';
-      ctx.fillText('Boas', width / 2 - 28, 225);
-      ctx.fillText('festas', width / 2 + 24, 330);
-
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(width / 2 + 75, 220);
-      ctx.quadraticCurveTo(width / 2 + 135, 195, width / 2 + 165, 165);
-      ctx.stroke();
-
-      const berries = [
-        [width / 2 + 115, 198],
-        [width / 2 + 142, 182],
-        [width / 2 + 128, 212],
-        [width / 2 - 110, 315],
-        [width / 2 - 128, 300]
-      ];
-      berries.forEach(([bx, by]) => {
-        ctx.beginPath();
-        ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-    }
-
-    function drawThemeBackground(ctx, width, height, theme) {
-      ctx.clearRect(0, 0, width, height);
-
-      if (loadedImages[theme]) {
-        ctx.drawImage(loadedImages[theme], 0, 0, width, height);
-        return;
-      }
-
-      if (theme === 'verde') {
-        const grad = ctx.createLinearGradient(0, 0, 0, height);
-        grad.addColorStop(0, '#0E4D2E');
-        grad.addColorStop(1, '#072917');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.fillStyle = 'rgba(229, 197, 123, 0.25)';
-        for (let i = 0; i < 36; i++) {
-          const sx = ((i * 197) % (width - 80)) + 40;
-          const sy = ((i * 131) % 380) + 30;
-          ctx.beginPath();
-          ctx.arc(sx, sy, (i % 3) + 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        drawFestiveHeader(ctx, width, '#E5C57B');
-        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, true);
-      } else if (theme === 'classico') {
-        ctx.fillStyle = '#F5F1E3';
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.strokeStyle = '#1E5B31';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(38, 38, width - 76, height - 76);
-
-        ctx.strokeStyle = '#C8A153';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(50, 50, width - 100, height - 100);
-
-        drawFestiveHeader(ctx, width, '#14532D');
-        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, false);
-      } else if (theme === 'natalino') {
-        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, '#1B4D2E');
-        bgGrad.addColorStop(0.5, '#8B1E24');
-        bgGrad.addColorStop(1, '#14532D');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, width, height);
-
-        const lights = [
-          [90, 75, '#FACC15'], [210, 55, '#F87171'], [340, 80, '#FDE047'],
-          [560, 65, '#FACC15'], [710, 85, '#4ADE80'], [815, 60, '#FDE047'],
-          [110, 1130, '#FDE047'], [280, 1145, '#F87171'], [630, 1140, '#FACC15'],
-          [790, 1125, '#4ADE80']
-        ];
-        lights.forEach(([lx, ly, color]) => {
-          const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 48);
-          glow.addColorStop(0, color);
-          glow.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(lx, ly, 48, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        ctx.fillStyle = 'rgba(250, 246, 236, 0.96)';
-        ctx.beginPath();
-        ctx.roundRect(64, 385, width - 128, height - 465, 22);
-        ctx.fill();
-
-        drawFestiveHeader(ctx, width, '#F7E7C4');
-        drawSicrediLogoOnCanvas(ctx, width / 2, height - 135, false);
-      } else if (theme === 'dourado') {
-        const grad = ctx.createLinearGradient(0, 0, width, height);
-        grad.addColorStop(0, '#1B4D3E');
-        grad.addColorStop(1, '#0F2E24');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.strokeStyle = '#D4AF37';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(42, 42, width - 84, height - 84);
-
-        drawFestiveHeader(ctx, width, '#F3D999');
-        drawSicrediLogoOnCanvas(ctx, width / 2, height - 115, true);
-      }
-    }
-
     function wrapText(ctx, text, maxWidth) {
       const paragraphs = text.split('\n');
       const lines = [];
@@ -846,9 +570,16 @@
     function renderCard() {
       const width = canvas.width;
       const height = canvas.height;
-      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.verde;
+      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.azul;
 
-      drawThemeBackground(ctx, width, height, currentTheme);
+      ctx.clearRect(0, 0, width, height);
+
+      if (loadedImages[currentTheme]) {
+        ctx.drawImage(loadedImages[currentTheme], 0, 0, width, height);
+      } else {
+        ctx.fillStyle = themeCfg.fallbackBg;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       const recipient = inputRecipient.value.trim() || 'Alguém especial';
       const message = inputMessage.value.trim() || 'Desejo um Natal repleto de luz, saúde e momentos inesquecíveis.';
@@ -859,25 +590,25 @@
       ctx.textBaseline = 'middle';
 
       const maxTextWidth = 650;
-      ctx.font = '400 33px "Lora", Georgia, serif';
+      ctx.font = '400 32px "Lora", Georgia, serif';
       const lines = wrapText(ctx, message, maxTextWidth);
       const lineHeight = 48;
 
-      const totalBlockHeight = 52 + lines.length * lineHeight + 56;
-      const centerAnchorY = themeCfg.textCenterY || 635;
+      const totalBlockHeight = 56 + lines.length * lineHeight + 56;
+      const centerAnchorY = themeCfg.textCenterY || 620;
       let startY = centerAnchorY - totalBlockHeight / 2;
 
-      if (startY < 415) startY = 415;
+      if (startY < 260) startY = 260;
 
       // Destinatário
-      ctx.font = '700 32px "Lora", Georgia, serif';
+      ctx.font = '700 33px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.recipientColor;
       ctx.fillText(`Para ${recipient},`, width / 2, startY);
 
       // Mensagem
       ctx.font = '400 32px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.textColor;
-      let cursorY = startY + 62;
+      let cursorY = startY + 64;
       lines.forEach(line => {
         ctx.fillText(line, width / 2, cursorY);
         cursorY += lineHeight;
@@ -886,12 +617,11 @@
       // Assinatura
       ctx.font = 'italic 400 31px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.signatureColor;
-      ctx.fillText(signature, width / 2, cursorY + 24);
+      ctx.fillText(signature, width / 2, cursorY + 26);
 
       ctx.restore();
     }
 
-    // Eventos de entrada
     [inputRecipient, inputMessage, inputSignature].forEach(el => {
       el.addEventListener('input', () => {
         updateCounter();
@@ -899,7 +629,6 @@
       });
     });
 
-    // Seleção de modelo (grade 2x2)
     themeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         themeButtons.forEach(b => {
@@ -913,7 +642,6 @@
       });
     });
 
-    // Baixar PNG
     btnDownloadPng.addEventListener('click', () => {
       canvas.toBlob(blob => {
         if (!blob) return;
@@ -929,7 +657,6 @@
       }, 'image/png');
     });
 
-    // Compartilhar no WhatsApp
     btnShareWhatsApp.addEventListener('click', async () => {
       const recipient = inputRecipient.value.trim() || 'Alguém especial';
       const message = inputMessage.value.trim();
@@ -965,7 +692,6 @@
       }, 'image/png');
     });
 
-    // Inicialização
     loadFromUrlParams();
     updateCounter();
     preloadThemeImages();
