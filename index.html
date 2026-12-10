@@ -6,7 +6,7 @@
   <title>Palavras que Aproximam — Sicredi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #F3EFE2;
@@ -336,7 +336,7 @@
           type="text"
           id="inputRecipient"
           class="form-input"
-          maxlength="45"
+          maxlength="60"
           value="Alguém especial"
           placeholder="Ex.: Família Silva, Maria..."
         />
@@ -359,7 +359,7 @@
           type="text"
           id="inputSignature"
           class="form-input"
-          maxlength="45"
+          maxlength="90"
           value="Com carinho"
           placeholder="Ex.: Com carinho, João"
         />
@@ -524,9 +524,9 @@
 
     function loadFromUrlParams() {
       const params = new URLSearchParams(window.location.search);
-      if (params.has('para')) inputRecipient.value = params.get('para').slice(0, 45);
+      if (params.has('para')) inputRecipient.value = params.get('para').slice(0, 60);
       if (params.has('msg')) inputMessage.value = params.get('msg').slice(0, 350);
-      if (params.has('ass')) inputSignature.value = params.get('ass').slice(0, 45);
+      if (params.has('ass')) inputSignature.value = params.get('ass').slice(0, 90);
       if (params.has('tema') && CARD_THEMES[params.get('tema')]) {
         currentTheme = params.get('tema');
         themeButtons.forEach(btn => {
@@ -567,6 +567,13 @@
       return lines;
     }
 
+    function getCardData() {
+      const recipient = inputRecipient.value.trim() || 'Alguém especial';
+      const message = inputMessage.value.trim() || 'Que neste Natal a gente encontre mais motivos para estar perto, mais tempo para ouvir e mais palavras para demonstrar o que realmente importa.';
+      const signature = inputSignature.value.trim() || 'Com carinho';
+      return { recipient, message, signature };
+    }
+
     function renderCard() {
       const width = canvas.width;
       const height = canvas.height;
@@ -581,43 +588,56 @@
         ctx.fillRect(0, 0, width, height);
       }
 
-      const recipient = inputRecipient.value.trim() || 'Alguém especial';
-      const message = inputMessage.value.trim() || 'Desejo um Natal repleto de luz, saúde e momentos inesquecíveis.';
-      const signature = inputSignature.value.trim() || 'Com carinho';
+      const { recipient, message, signature } = getCardData();
 
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       const maxTextWidth = 650;
+
+      // Calcula linhas da mensagem e da assinatura
       ctx.font = '400 32px "Lora", Georgia, serif';
-      const lines = wrapText(ctx, message, maxTextWidth);
+      const messageLines = wrapText(ctx, message, maxTextWidth);
       const lineHeight = 48;
 
-      const totalBlockHeight = 56 + lines.length * lineHeight + 56;
+      ctx.font = 'italic 400 30px "Lora", Georgia, serif';
+      const signatureLines = wrapText(ctx, signature, 600);
+      const signatureLineHeight = 40;
+
+      const totalBlockHeight =
+        56 +
+        messageLines.length * lineHeight +
+        24 +
+        signatureLines.length * signatureLineHeight;
+
       const centerAnchorY = themeCfg.textCenterY || 620;
       let startY = centerAnchorY - totalBlockHeight / 2;
 
       if (startY < 260) startY = 260;
 
-      // Destinatário
+      // 1. Destinatário
       ctx.font = '700 33px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.recipientColor;
       ctx.fillText(`Para ${recipient},`, width / 2, startY);
 
-      // Mensagem
+      // 2. Mensagem
       ctx.font = '400 32px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.textColor;
       let cursorY = startY + 64;
-      lines.forEach(line => {
+      messageLines.forEach(line => {
         ctx.fillText(line, width / 2, cursorY);
         cursorY += lineHeight;
       });
 
-      // Assinatura
-      ctx.font = 'italic 400 31px "Lora", Georgia, serif';
+      // 3. Assinatura (suporta múltiplas linhas se for longa)
+      ctx.font = 'italic 400 30px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.signatureColor;
-      ctx.fillText(signature, width / 2, cursorY + 26);
+      cursorY += 20;
+      signatureLines.forEach(line => {
+        ctx.fillText(line, width / 2, cursorY);
+        cursorY += signatureLineHeight;
+      });
 
       ctx.restore();
     }
@@ -642,7 +662,9 @@
       });
     });
 
+    // Baixar PNG garantindo dados atualizados no cartão
     btnDownloadPng.addEventListener('click', () => {
+      renderCard();
       canvas.toBlob(blob => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
@@ -657,10 +679,11 @@
       }, 'image/png');
     });
 
+    // Compartilhar no WhatsApp gravando os dados no cartão + legenda idêntica ao modelo
     btnShareWhatsApp.addEventListener('click', async () => {
-      const recipient = inputRecipient.value.trim() || 'Alguém especial';
-      const message = inputMessage.value.trim();
-      const signature = inputSignature.value.trim();
+      renderCard();
+
+      const { recipient, message, signature } = getCardData();
 
       const shareUrl = new URL(window.location.href.split('?')[0]);
       shareUrl.searchParams.set('para', recipient);
@@ -668,7 +691,7 @@
       shareUrl.searchParams.set('ass', signature);
       shareUrl.searchParams.set('tema', currentTheme);
 
-      const captionText = `🎄 *Palavras que Aproximam — Sicredi*\n\nPara ${recipient},\n${message}\n_${signature}_`;
+      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}`;
 
       canvas.toBlob(async blob => {
         if (!blob) return;
@@ -678,8 +701,8 @@
           try {
             await navigator.share({
               files: [file],
-              title: 'Cartão de Natal Sicredi',
-              text: captionText
+              title: 'Palavras que Aproximam',
+              text: whatsappCaption
             });
             return;
           } catch (err) {
@@ -687,7 +710,7 @@
           }
         }
 
-        const waText = encodeURIComponent(`${captionText}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`);
+        const waText = encodeURIComponent(`${whatsappCaption}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`);
         window.open(`https://api.whatsapp.com/send?text=${waText}`, '_blank', 'noopener,noreferrer');
       }, 'image/png');
     });
