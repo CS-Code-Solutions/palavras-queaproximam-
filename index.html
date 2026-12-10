@@ -518,14 +518,9 @@
       }
     }
 
-    function holdLastFrame() {
-      if (!Number.isNaN(logoVideo.duration) && Number.isFinite(logoVideo.duration) && logoVideo.duration > 0) {
-        const freezeTime = Math.max(0, logoVideo.duration - 0.05);
-        if (Math.abs(logoVideo.currentTime - freezeTime) > 0.02) {
-          logoVideo.currentTime = freezeTime;
-        }
-      }
+    function holdFirstFrame() {
       logoVideo.pause();
+      logoVideo.currentTime = 0;
       syncPageBgWithVideo();
     }
 
@@ -539,7 +534,7 @@
 
     logoVideo.addEventListener('loadeddata', syncPageBgWithVideo);
     logoVideo.addEventListener('seeked', syncPageBgWithVideo);
-    logoVideo.addEventListener('ended', holdLastFrame);
+    logoVideo.addEventListener('ended', holdFirstFrame);
     logoVideo.addEventListener('click', replayLogoVideo);
 
     window.addEventListener('load', () => {
