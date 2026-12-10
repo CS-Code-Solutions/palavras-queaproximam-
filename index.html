@@ -111,6 +111,12 @@
       outline: none;
     }
 
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #8A929E;
+      opacity: 1;
+    }
+
     .form-input:focus,
     .form-textarea:focus {
       border-color: var(--sicredi-green);
@@ -326,8 +332,8 @@
           id="inputRecipient"
           class="form-input"
           maxlength="60"
-          value="Alguém especial"
-          placeholder="Ex.: Família Silva, Maria..."
+          value=""
+          placeholder="Alguém especial"
         />
       </div>
 
@@ -338,8 +344,8 @@
           class="form-textarea"
           maxlength="350"
           placeholder="Escreva sua mensagem de Natal..."
-        >Que neste Natal a gente encontre mais motivos para estar perto, mais tempo para ouvir e mais palavras para demonstrar o que realmente importa.</textarea>
-        <div class="char-counter" id="charCounter">142/350 caracteres</div>
+        >Que este Natal renove nossos laços e fortaleça o que fazemos juntos. Que não falte acolhimento, parceria e prosperidade para seguir construindo um novo ano com quem caminha ao nosso lado.</textarea>
+        <div class="char-counter" id="charCounter">195/350 caracteres</div>
       </div>
 
       <div class="form-group">
@@ -553,7 +559,7 @@
 
     function getCardData() {
       const recipient = inputRecipient.value.trim() || 'Alguém especial';
-      const message = inputMessage.value.trim() || 'Que neste Natal a gente encontre mais motivos para estar perto, mais tempo para ouvir e mais palavras para demonstrar o que realmente importa.';
+      const message = inputMessage.value.trim() || 'Que este Natal renove nossos laços e fortaleça o que fazemos juntos. Que não falte acolhimento, parceria e prosperidade para seguir construindo um novo ano com quem caminha ao nosso lado.';
       const signature = inputSignature.value.trim() || 'Com carinho';
       return { recipient, message, signature };
     }
