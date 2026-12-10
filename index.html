@@ -49,7 +49,7 @@
       gap: 20px;
     }
 
-    /* Cabeçalho substituído inteiramente por logop.png */
+    /* Cabeçalho com vídeo de logo (logo.mp4) */
     .header-logo-only {
       width: 100%;
       display: flex;
@@ -58,12 +58,13 @@
       padding: 4px 0;
     }
 
-    .header-logo-img {
+    .header-logo-video {
       width: 100%;
       max-width: 420px;
       height: auto;
       display: block;
-      pointer-events: none;
+      cursor: pointer;
+      border-radius: 14px;
       -webkit-user-drag: none;
       -webkit-touch-callout: none;
     }
@@ -330,14 +331,20 @@
 </head>
 <body>
   <main class="app-container">
-    <!-- Cabeçalho substituído inteiramente por logop.png -->
+    <!-- Cabeçalho com logo.mp4 -->
     <header class="header-logo-only">
-      <img
-        src="logop.png"
-        alt="Palavras que Aproximam — Sicredi"
-        class="header-logo-img"
-        draggable="false"
-      />
+      <video
+        id="logoVideo"
+        src="logo.mp4"
+        class="header-logo-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        aria-label="Palavras que Aproximam — Sicredi"
+      ></video>
     </header>
 
     <!-- Etapa 1: Formulário e Escolha de Modelo (4 cartões em 2 pares com miniaturas) -->
@@ -455,6 +462,36 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const logoVideo = document.getElementById('logoVideo');
+
+    function holdLastFrame() {
+      if (!Number.isNaN(logoVideo.duration) && Number.isFinite(logoVideo.duration) && logoVideo.duration > 0) {
+        const freezeTime = Math.max(0, logoVideo.duration - 0.05);
+        if (Math.abs(logoVideo.currentTime - freezeTime) > 0.02) {
+          logoVideo.currentTime = freezeTime;
+        }
+      }
+      logoVideo.pause();
+    }
+
+    function replayLogoVideo() {
+      logoVideo.currentTime = 0;
+      const playPromise = logoVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+
+    logoVideo.addEventListener('ended', holdLastFrame);
+    logoVideo.addEventListener('click', replayLogoVideo);
+
+    window.addEventListener('load', () => {
+      const playPromise = logoVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    });
+
     const canvas = document.getElementById('cardCanvas');
     const ctx = canvas.getContext('2d');
 
