@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #F3EFE2;
+      --bg-page: #EFE7D4;
       --bg-card: #FFFFFF;
       --text-primary: #1F2937;
       --text-secondary: #5C6470;
@@ -39,6 +39,7 @@
       align-items: center;
       padding: 18px 16px 36px;
       -webkit-touch-callout: none;
+      transition: background-color 0.25s ease;
     }
 
     .app-container {
@@ -49,13 +50,16 @@
       gap: 20px;
     }
 
-    /* Cabeçalho com vídeo de logo (logo.mp4) */
+    /* Cabeçalho com vídeo de logo (logo.mp4) sem máscara */
     .header-logo-only {
       width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 4px 0;
+      padding: 0;
+      mask-image: none;
+      -webkit-mask-image: none;
+      clip-path: none;
     }
 
     .header-logo-video {
@@ -64,7 +68,10 @@
       height: auto;
       display: block;
       cursor: pointer;
-      border-radius: 14px;
+      border-radius: 0;
+      mask-image: none;
+      -webkit-mask-image: none;
+      clip-path: none;
       -webkit-user-drag: none;
       -webkit-touch-callout: none;
     }
@@ -464,6 +471,52 @@
 
   <script>
     const logoVideo = document.getElementById('logoVideo');
+    const sampleCanvas = document.createElement('canvas');
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+    function syncPageBgWithVideo() {
+      if (!logoVideo.videoWidth || !logoVideo.videoHeight) return;
+      try {
+        const w = 64;
+        const h = Math.max(1, Math.round((logoVideo.videoHeight / logoVideo.videoWidth) * w));
+        sampleCanvas.width = w;
+        sampleCanvas.height = h;
+        sampleCtx.drawImage(logoVideo, 0, 0, w, h);
+
+        // Coleta pixels das bordas superior, inferior, esquerda e direita para pegar o fundo real do vídeo
+        const points = [];
+        for (let x = 0; x < w; x += 4) {
+          points.push([x, 1], [x, h - 2]);
+        }
+        for (let y = 0; y < h; y += 4) {
+          points.push([1, y], [w - 2, y]);
+        }
+
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        let count = 0;
+
+        points.forEach(([px, py]) => {
+          const d = sampleCtx.getImageData(px, py, 1, 1).data;
+          if (d[3] > 200) {
+            rSum += d[0];
+            gSum += d[1];
+            bSum += d[2];
+            count++;
+          }
+        });
+
+        if (count > 0) {
+          const r = Math.round(rSum / count);
+          const g = Math.round(gSum / count);
+          const b = Math.round(bSum / count);
+          document.documentElement.style.setProperty('--bg-page', `rgb(${r}, ${g}, ${b})`);
+        }
+      } catch (_) {
+        // Mantém a cor de fundo definida em :root caso o navegador restrinja leitura de pixel
+      }
+    }
 
     function holdLastFrame() {
       if (!Number.isNaN(logoVideo.duration) && Number.isFinite(logoVideo.duration) && logoVideo.duration > 0) {
@@ -473,6 +526,7 @@
         }
       }
       logoVideo.pause();
+      syncPageBgWithVideo();
     }
 
     function replayLogoVideo() {
@@ -483,10 +537,13 @@
       }
     }
 
+    logoVideo.addEventListener('loadeddata', syncPageBgWithVideo);
+    logoVideo.addEventListener('seeked', syncPageBgWithVideo);
     logoVideo.addEventListener('ended', holdLastFrame);
     logoVideo.addEventListener('click', replayLogoVideo);
 
     window.addEventListener('load', () => {
+      syncPageBgWithVideo();
       const playPromise = logoVideo.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
