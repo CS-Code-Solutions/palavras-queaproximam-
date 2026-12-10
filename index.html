@@ -22,6 +22,10 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
     }
 
     body {
@@ -34,6 +38,7 @@
       flex-direction: column;
       align-items: center;
       padding: 18px 16px 36px;
+      -webkit-touch-callout: none;
     }
 
     .app-container {
@@ -58,8 +63,9 @@
       max-width: 420px;
       height: auto;
       display: block;
-      user-select: none;
+      pointer-events: none;
       -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
 
     /* Cards Principais */
@@ -109,6 +115,15 @@
       padding: 13px 14px;
       transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
+    }
+
+    /* Libera seleção e cópia exclusivamente no campo Sua mensagem de Natal */
+    #inputMessage {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     .form-input::placeholder,
@@ -178,8 +193,9 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      user-select: none;
+      pointer-events: none;
       -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
 
     .theme-name {
@@ -208,6 +224,9 @@
       border-radius: 12px;
       box-shadow: 0 12px 28px rgba(10, 35, 20, 0.16);
       display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
 
     /* Botões de Ação */
@@ -317,6 +336,7 @@
         src="logop.png"
         alt="Palavras que Aproximam — Sicredi"
         class="header-logo-img"
+        draggable="false"
       />
     </header>
 
@@ -366,14 +386,14 @@
           <!-- Par 1 -->
           <button type="button" class="theme-option active" data-theme="vermelho" aria-checked="true">
             <div class="theme-thumb">
-              <img src="vermelho.png" alt="Cartão Vermelho" />
+              <img src="vermelho.png" alt="Cartão Vermelho" draggable="false" />
             </div>
             <span class="theme-name">Vermelho</span>
           </button>
 
           <button type="button" class="theme-option" data-theme="azul" aria-checked="false">
             <div class="theme-thumb">
-              <img src="azul.png" alt="Cartão Azul" />
+              <img src="azul.png" alt="Cartão Azul" draggable="false" />
             </div>
             <span class="theme-name">Azul</span>
           </button>
@@ -381,14 +401,14 @@
           <!-- Par 2 -->
           <button type="button" class="theme-option" data-theme="verde" aria-checked="false">
             <div class="theme-thumb">
-              <img src="verde.png" alt="Cartão Verde" />
+              <img src="verde.png" alt="Cartão Verde" draggable="false" />
             </div>
             <span class="theme-name">Verde</span>
           </button>
 
           <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
             <div class="theme-thumb">
-              <img src="dourado.png" alt="Cartão Dourado" />
+              <img src="dourado.png" alt="Cartão Dourado" draggable="false" />
             </div>
             <span class="theme-name">Dourado</span>
           </button>
@@ -427,7 +447,7 @@
     <!-- Assinatura -->
     <footer class="app-footer">
       <div class="dev-signature">
-        2026 ® | Powered by <a href="https://cs-code-solutions.vercel.app/" target="_blank" rel="noopener noreferrer">CS Code Solutions</a>
+        2026 ® | Powered by <a href="https://cs-code-solutions.vercel.app/" target="_blank" rel="noopener noreferrer" draggable="false">CS Code Solutions</a>
       </div>
     </footer>
   </main>
@@ -448,6 +468,29 @@
     const toastEl = document.getElementById('toast');
 
     let currentTheme = 'vermelho';
+
+    // Bloqueia menu de contexto / salvar imagem em toda a página
+    document.addEventListener('contextmenu', e => {
+      e.preventDefault();
+    });
+
+    // Bloqueia arrastar imagens e elementos
+    document.addEventListener('dragstart', e => {
+      e.preventDefault();
+    });
+
+    // Bloqueia copiar/recortar fora do campo "Sua mensagem de Natal"
+    document.addEventListener('copy', e => {
+      if (document.activeElement !== inputMessage) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('cut', e => {
+      if (document.activeElement !== inputMessage) {
+        e.preventDefault();
+      }
+    });
 
     const CARD_THEMES = {
       vermelho: {
