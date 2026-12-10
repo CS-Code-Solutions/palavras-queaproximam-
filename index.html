@@ -393,7 +393,7 @@
 
           <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
             <div class="theme-thumb">
-              <img src="file_00000000bda0620eef1d5e65287d6e19.png" alt="Cartão Dourado" />
+              <img id="thumbDouradoImg" src="File_00000000bda0820eaf1d5e65287d6e19.png" alt="Cartão Dourado" />
             </div>
             <span class="theme-name">Dourado</span>
           </button>
@@ -462,54 +462,69 @@
     const CARD_THEMES = {
       azul: {
         name: 'Azul',
-        imageSrc: '04_cartao_azul.png',
-        fallbackBg: '#0B2545',
-        recipientColor: '#FFFFFF',
-        textColor: '#F3F6FA',
-        signatureColor: '#E5C57B',
-        textCenterY: 620
-      },
-      vermelho: {
-        name: 'Vermelho',
-        imageSrc: '03_cartao_vermelho.png',
-        fallbackBg: '#7A1C20',
-        recipientColor: '#FFFFFF',
-        textColor: '#FFF7F2',
-        signatureColor: '#F5D68A',
-        textCenterY: 620
-      },
-      verde: {
-        name: 'Verde',
-        imageSrc: '02_cartao_verde.png',
-        fallbackBg: '#14532D',
-        recipientColor: '#14532D',
-        textColor: '#1E2923',
-        signatureColor: '#14532D',
-        textCenterY: 620
-      },
-      dourado: {
-        name: 'Dourado',
-        imageSrc: 'file_00000000bda0620eef1d5e65287d6e19.png',
+        sources: ['04_cartao_azul.png'],
         fallbackBg: '#F5F1E3',
         recipientColor: '#14532D',
         textColor: '#1E2923',
-        signatureColor: '#8A6722',
-        textCenterY: 620
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      vermelho: {
+        name: 'Vermelho',
+        sources: ['03_cartao_vermelho.png'],
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      verde: {
+        name: 'Verde',
+        sources: ['02_cartao_verde.png'],
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      dourado: {
+        name: 'Dourado',
+        sources: [
+          'File_00000000bda0820eaf1d5e65287d6e19.png',
+          'file_00000000bda0820eaf1d5e65287d6e19.png'
+        ],
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
       }
     };
 
     const loadedImages = {};
 
+    function loadImageWithFallback(key, sources, index = 0) {
+      if (index >= sources.length) return;
+      const img = new Image();
+      img.onload = () => {
+        loadedImages[key] = img;
+        if (key === 'dourado') {
+          const thumbEl = document.getElementById('thumbDouradoImg');
+          if (thumbEl) thumbEl.src = sources[index];
+        }
+        if (currentTheme === key) {
+          renderCard();
+        }
+      };
+      img.onerror = () => {
+        loadImageWithFallback(key, sources, index + 1);
+      };
+      img.src = sources[index];
+    }
+
     function preloadThemeImages() {
       Object.entries(CARD_THEMES).forEach(([key, cfg]) => {
-        const img = new Image();
-        img.onload = () => {
-          loadedImages[key] = img;
-          if (currentTheme === key) {
-            renderCard();
-          }
-        };
-        img.src = cfg.imageSrc;
+        loadImageWithFallback(key, cfg.sources, 0);
       });
     }
 
@@ -594,46 +609,45 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const maxTextWidth = 650;
+      const maxTextWidth = 600;
 
-      // Calcula linhas da mensagem e da assinatura
-      ctx.font = '400 32px "Lora", Georgia, serif';
+      ctx.font = '400 31px "Lora", Georgia, serif';
       const messageLines = wrapText(ctx, message, maxTextWidth);
-      const lineHeight = 48;
+      const lineHeight = 45;
 
-      ctx.font = 'italic 400 30px "Lora", Georgia, serif';
-      const signatureLines = wrapText(ctx, signature, 600);
-      const signatureLineHeight = 40;
+      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
+      const signatureLines = wrapText(ctx, signature, 560);
+      const signatureLineHeight = 38;
 
       const totalBlockHeight =
-        56 +
+        50 +
         messageLines.length * lineHeight +
-        24 +
+        22 +
         signatureLines.length * signatureLineHeight;
 
-      const centerAnchorY = themeCfg.textCenterY || 620;
+      const centerAnchorY = themeCfg.textCenterY || 735;
       let startY = centerAnchorY - totalBlockHeight / 2;
 
-      if (startY < 260) startY = 260;
+      if (startY < 530) startY = 530;
 
       // 1. Destinatário
-      ctx.font = '700 33px "Lora", Georgia, serif';
+      ctx.font = '700 32px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.recipientColor;
       ctx.fillText(`Para ${recipient},`, width / 2, startY);
 
       // 2. Mensagem
-      ctx.font = '400 32px "Lora", Georgia, serif';
+      ctx.font = '400 31px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.textColor;
-      let cursorY = startY + 64;
+      let cursorY = startY + 58;
       messageLines.forEach(line => {
         ctx.fillText(line, width / 2, cursorY);
         cursorY += lineHeight;
       });
 
-      // 3. Assinatura (suporta múltiplas linhas se for longa)
-      ctx.font = 'italic 400 30px "Lora", Georgia, serif';
+      // 3. Assinatura
+      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
       ctx.fillStyle = themeCfg.signatureColor;
-      cursorY += 20;
+      cursorY += 18;
       signatureLines.forEach(line => {
         ctx.fillText(line, width / 2, cursorY);
         cursorY += signatureLineHeight;
@@ -662,7 +676,6 @@
       });
     });
 
-    // Baixar PNG garantindo dados atualizados no cartão
     btnDownloadPng.addEventListener('click', () => {
       renderCard();
       canvas.toBlob(blob => {
@@ -679,7 +692,6 @@
       }, 'image/png');
     });
 
-    // Compartilhar no WhatsApp gravando os dados no cartão + legenda idêntica ao modelo
     btnShareWhatsApp.addEventListener('click', async () => {
       renderCard();
 
