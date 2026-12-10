@@ -358,31 +358,31 @@
         <label class="form-label">Escolha um modelo</label>
         <div class="themes-grid" role="radiogroup" aria-label="Modelos de cartão">
           <!-- Par 1 -->
-          <button type="button" class="theme-option active" data-theme="azul" aria-checked="true">
+          <button type="button" class="theme-option active" data-theme="vermelho" aria-checked="true">
             <div class="theme-thumb">
-              <img src="04_cartao_azul.png" alt="Cartão Azul" />
-            </div>
-            <span class="theme-name">Azul</span>
-          </button>
-
-          <button type="button" class="theme-option" data-theme="vermelho" aria-checked="false">
-            <div class="theme-thumb">
-              <img src="03_cartao_vermelho.png" alt="Cartão Vermelho" />
+              <img src="vermelho.png" alt="Cartão Vermelho" />
             </div>
             <span class="theme-name">Vermelho</span>
+          </button>
+
+          <button type="button" class="theme-option" data-theme="azul" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="azul.png" alt="Cartão Azul" />
+            </div>
+            <span class="theme-name">Azul</span>
           </button>
 
           <!-- Par 2 -->
           <button type="button" class="theme-option" data-theme="verde" aria-checked="false">
             <div class="theme-thumb">
-              <img src="02_cartao_verde.png" alt="Cartão Verde" />
+              <img src="verde.png" alt="Cartão Verde" />
             </div>
             <span class="theme-name">Verde</span>
           </button>
 
           <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
             <div class="theme-thumb">
-              <img id="thumbDouradoImg" src="File_00000000bda0820eaf1d5e65287d6e19.png" alt="Cartão Dourado" />
+              <img src="dourado.png" alt="Cartão Dourado" />
             </div>
             <span class="theme-name">Dourado</span>
           </button>
@@ -441,21 +441,21 @@
     const btnDownloadPng = document.getElementById('btnDownloadPng');
     const toastEl = document.getElementById('toast');
 
-    let currentTheme = 'azul';
+    let currentTheme = 'vermelho';
 
     const CARD_THEMES = {
-      azul: {
-        name: 'Azul',
-        sources: ['04_cartao_azul.png'],
+      vermelho: {
+        name: 'Vermelho',
+        imageSrc: 'vermelho.png',
         fallbackBg: '#F5F1E3',
         recipientColor: '#14532D',
         textColor: '#1E2923',
         signatureColor: '#14532D',
         textCenterY: 735
       },
-      vermelho: {
-        name: 'Vermelho',
-        sources: ['03_cartao_vermelho.png'],
+      azul: {
+        name: 'Azul',
+        imageSrc: 'azul.png',
         fallbackBg: '#F5F1E3',
         recipientColor: '#14532D',
         textColor: '#1E2923',
@@ -464,7 +464,7 @@
       },
       verde: {
         name: 'Verde',
-        sources: ['02_cartao_verde.png'],
+        imageSrc: 'verde.png',
         fallbackBg: '#F5F1E3',
         recipientColor: '#14532D',
         textColor: '#1E2923',
@@ -473,10 +473,7 @@
       },
       dourado: {
         name: 'Dourado',
-        sources: [
-          'File_00000000bda0820eaf1d5e65287d6e19.png',
-          'file_00000000bda0820eaf1d5e65287d6e19.png'
-        ],
+        imageSrc: 'dourado.png',
         fallbackBg: '#F5F1E3',
         recipientColor: '#14532D',
         textColor: '#1E2923',
@@ -487,28 +484,16 @@
 
     const loadedImages = {};
 
-    function loadImageWithFallback(key, sources, index = 0) {
-      if (index >= sources.length) return;
-      const img = new Image();
-      img.onload = () => {
-        loadedImages[key] = img;
-        if (key === 'dourado') {
-          const thumbEl = document.getElementById('thumbDouradoImg');
-          if (thumbEl) thumbEl.src = sources[index];
-        }
-        if (currentTheme === key) {
-          renderCard();
-        }
-      };
-      img.onerror = () => {
-        loadImageWithFallback(key, sources, index + 1);
-      };
-      img.src = sources[index];
-    }
-
     function preloadThemeImages() {
       Object.entries(CARD_THEMES).forEach(([key, cfg]) => {
-        loadImageWithFallback(key, cfg.sources, 0);
+        const img = new Image();
+        img.onload = () => {
+          loadedImages[key] = img;
+          if (currentTheme === key) {
+            renderCard();
+          }
+        };
+        img.src = cfg.imageSrc;
       });
     }
 
@@ -576,7 +561,7 @@
     function renderCard() {
       const width = canvas.width;
       const height = canvas.height;
-      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.azul;
+      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.vermelho;
 
       ctx.clearRect(0, 0, width, height);
 
