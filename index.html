@@ -295,26 +295,35 @@
       border-color: var(--sicredi-dark);
     }
 
-    /* Logo clima sem caixa antes da assinatura */
+    /* Logo clima e frase lado a lado antes da assinatura */
     .clima-banner {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       justify-content: center;
       align-items: center;
+      gap: 10px;
       padding: 0 16px;
-      margin-bottom: -10px;
+      margin-bottom: -6px;
     }
 
     .clima-banner img {
-      width: 100%;
+      width: 60px;
       max-width: 60px;
       height: auto;
+      flex-shrink: 0;
       display: block;
       border-radius: 0;
       box-shadow: none;
       pointer-events: none;
       -webkit-user-drag: none;
       -webkit-touch-callout: none;
+    }
+
+    .clima-text {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--sicredi-dark);
+      line-height: 1.35;
     }
 
     /* Rodapé */
@@ -486,9 +495,10 @@
       </div>
     </section>
 
-    <!-- Logo clima.png sem caixa antes da assinatura -->
+    <!-- Logo clima.png e frase lado a lado antes da assinatura -->
     <div class="clima-banner">
       <img src="clima.png" alt="Clima de Natal" draggable="false" />
+      <p class="clima-text">Essa é uma iniciativa do grupo clima</p>
     </div>
 
     <!-- Assinatura -->
