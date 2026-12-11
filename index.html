@@ -272,6 +272,12 @@
       background-color: #0B3B24;
     }
 
+    .btn-primary:disabled {
+      background-color: #9AA89F;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-secondary {
       width: 100%;
       background-color: #FFFFFF;
@@ -330,6 +336,36 @@
     .app-footer {
       text-align: center;
       padding: 0 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-legal-links {
+      font-size: 0.78rem;
+      color: #4B5563;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-legal-links a,
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sicredi-dark);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-legal-links a:hover,
+    .footer-legal-links button:hover {
+      text-decoration: underline;
     }
 
     .dev-signature {
@@ -344,6 +380,141 @@
     }
 
     .dev-signature a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal Flutuante de Política de Privacidade e Uso Responsável */
+    .privacy-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 29, 21, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .privacy-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .privacy-modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 48px rgba(10, 28, 18, 0.28);
+      border: 1px solid #E5DFD0;
+      transform: translateY(14px);
+      transition: transform 0.25s ease;
+    }
+
+    .privacy-backdrop.open .privacy-modal {
+      transform: translateY(0);
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EEF6EA;
+      color: var(--sicredi-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .privacy-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #18221D;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .privacy-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .privacy-box {
+      background: #F9F6EE;
+      border: 1px solid #E7E1D2;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #26312B;
+    }
+
+    .privacy-box p {
+      line-height: 1.5;
+    }
+
+    .privacy-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F4F8F5;
+      border: 1px solid #C9DDD0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: var(--sicredi-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .privacy-link-card:hover {
+      background: #E8F2EB;
+      border-color: var(--sicredi-dark);
+    }
+
+    .privacy-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .privacy-check-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--sicredi-dark);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .privacy-check-label {
+      font-size: 0.84rem;
+      color: #1F2937;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .privacy-check-label a {
+      color: var(--sicredi-dark);
+      font-weight: 600;
       text-decoration: underline;
     }
 
@@ -362,7 +533,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
       opacity: 0;
       transition: all 0.3s ease;
-      z-index: 999;
+      z-index: 1100;
       white-space: nowrap;
     }
 
@@ -373,6 +544,40 @@
   </style>
 </head>
 <body>
+  <!-- Janela Flutuante de Política de Privacidade e Uso Responsável -->
+  <div class="privacy-backdrop" id="privacyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="privacy-modal">
+      <div class="privacy-badge">Privacidade e Uso Responsável</div>
+      <h2 class="privacy-title" id="privacyModalTitle">Política de Privacidade e Termos de Conduta</h2>
+      <p class="privacy-subtitle">Antes de criar ou compartilhar seu cartão virtual, leia e aceite os termos abaixo.</p>
+
+      <div class="privacy-box">
+        <p>
+          <strong>Uso respeitoso obrigatório:</strong> O <strong>Sicredi</strong>, o <strong>Grupo Clima</strong> e a <strong>CS Code Solutions</strong> não se responsabilizam nem compactuam com mensagens ofensivas, difamatórias, discriminatórias, abusivas ou quaisquer outras formas de ofensa, e repudiam veementemente qualquer utilização desta página para tais fins.
+        </p>
+        <p>
+          <strong>Privacidade (LGPD):</strong> As informações inseridas no cartão são processadas no seu navegador para gerar a arte e o compartilhamento escolhido por você, sem coleta abusiva de dados pessoais.
+        </p>
+      </div>
+
+      <a href="politica-de-privacidade.html" class="privacy-link-card" target="_blank" rel="noopener noreferrer">
+        <span>Ler Política de Privacidade completa</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <label class="privacy-check-row" for="privacyAcceptCheckbox">
+        <input type="checkbox" id="privacyAcceptCheckbox" />
+        <span class="privacy-check-label">
+          Li e concordo com a <a href="politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e declaro ciência de que mensagens ofensivas ou o uso indevido da plataforma são repudiados e de inteira responsabilidade de quem os pratica.
+        </span>
+      </label>
+
+      <button type="button" class="btn-primary" id="btnAcceptPrivacy" disabled>
+        Aceitar e continuar
+      </button>
+    </div>
+  </div>
+
   <main class="app-container">
     <!-- Cabeçalho com logo.mp4 -->
     <header class="header-logo-only">
@@ -498,11 +703,16 @@
     <!-- Logo clima.png e frase lado a lado antes da assinatura -->
     <div class="clima-banner">
       <img src="clima.png" alt="Clima de Natal" draggable="false" />
-      <p class="clima-text">Essa é uma iniciativa do grupo de clima.</p>
+      <p class="clima-text">Essa é uma iniciativa do grupo clima</p>
     </div>
 
     <!-- Assinatura -->
     <footer class="app-footer">
+      <div class="footer-legal-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <span aria-hidden="true">•</span>
+        <button type="button" id="btnReopenPrivacy">Aviso de Uso</button>
+      </div>
       <div class="dev-signature">
         © 2026 | Powered by <a href="https://cs-code-solutions.vercel.app/" target="_blank" rel="noopener noreferrer" draggable="false">CS Code Solutions</a>
       </div>
@@ -512,6 +722,49 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const PRIVACY_STORAGE_KEY = 'palavras_que_aproximam_lgpd_aceite_v1';
+    const privacyBackdrop = document.getElementById('privacyModalBackdrop');
+    const privacyCheckbox = document.getElementById('privacyAcceptCheckbox');
+    const btnAcceptPrivacy = document.getElementById('btnAcceptPrivacy');
+    const btnReopenPrivacy = document.getElementById('btnReopenPrivacy');
+
+    function openPrivacyModal(forceUnchecked = false) {
+      if (forceUnchecked) {
+        privacyCheckbox.checked = false;
+        btnAcceptPrivacy.disabled = true;
+      } else {
+        btnAcceptPrivacy.disabled = !privacyCheckbox.checked;
+      }
+      privacyBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePrivacyModal() {
+      privacyBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    privacyCheckbox.addEventListener('change', () => {
+      btnAcceptPrivacy.disabled = !privacyCheckbox.checked;
+    });
+
+    btnAcceptPrivacy.addEventListener('click', () => {
+      if (!privacyCheckbox.checked) return;
+      try {
+        localStorage.setItem(PRIVACY_STORAGE_KEY, JSON.stringify({
+          aceito: true,
+          versao: '1.0',
+          dataAceite: new Date().toISOString()
+        }));
+      } catch (_) {}
+      closePrivacyModal();
+      showToast('Política de Privacidade aceita.');
+    });
+
+    btnReopenPrivacy.addEventListener('click', () => {
+      openPrivacyModal(false);
+    });
+
     const logoVideo = document.getElementById('logoVideo');
     const sampleCanvas = document.createElement('canvas');
     const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
@@ -585,6 +838,18 @@
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
       }
+
+      let jaAceitou = false;
+      try {
+        const salvo = JSON.parse(localStorage.getItem(PRIVACY_STORAGE_KEY) || 'null');
+        jaAceitou = Boolean(salvo && salvo.aceito === true);
+      } catch (_) {
+        jaAceitou = false;
+      }
+
+      if (!jaAceitou) {
+        openPrivacyModal(true);
+      }
     });
 
     const canvas = document.getElementById('cardCanvas');
@@ -611,15 +876,19 @@
       e.preventDefault();
     });
 
-    // Bloqueia copiar/recortar fora do campo "Sua mensagem de Natal"
+    // Bloqueia copiar/recortar fora do campo "Sua mensagem de Natal" e do modal de privacidade
     document.addEventListener('copy', e => {
-      if (document.activeElement !== inputMessage) {
+      const active = document.activeElement;
+      const insideModal = privacyBackdrop.classList.contains('open') && privacyBackdrop.contains(active);
+      if (active !== inputMessage && !insideModal) {
         e.preventDefault();
       }
     });
 
     document.addEventListener('cut', e => {
-      if (document.activeElement !== inputMessage) {
+      const active = document.activeElement;
+      const insideModal = privacyBackdrop.classList.contains('open') && privacyBackdrop.contains(active);
+      if (active !== inputMessage && !insideModal) {
         e.preventDefault();
       }
     });
