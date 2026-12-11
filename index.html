@@ -295,6 +295,26 @@
       border-color: var(--sicredi-dark);
     }
 
+    /* Imagem elegante antes da assinatura */
+    .clima-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2px 16px 0;
+    }
+
+    .clima-banner img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(20, 40, 29, 0.08);
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
     /* Rodapé */
     .app-footer {
       text-align: center;
@@ -463,6 +483,11 @@
         </button>
       </div>
     </section>
+
+    <!-- Imagem clima.png antes da assinatura -->
+    <div class="clima-banner">
+      <img src="clima.png" alt="Clima de Natal" draggable="false" />
+    </div>
 
     <!-- Assinatura -->
     <footer class="app-footer">
