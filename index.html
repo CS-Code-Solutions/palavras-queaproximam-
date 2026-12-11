@@ -728,6 +728,18 @@
     const btnAcceptPrivacy = document.getElementById('btnAcceptPrivacy');
     const btnReopenPrivacy = document.getElementById('btnReopenPrivacy');
 
+    const logoVideo = document.getElementById('logoVideo');
+    const sampleCanvas = document.createElement('canvas');
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+    function replayLogoVideo() {
+      logoVideo.currentTime = 0;
+      const playPromise = logoVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+
     function openPrivacyModal(forceUnchecked = false) {
       if (forceUnchecked) {
         privacyCheckbox.checked = false;
@@ -742,6 +754,7 @@
     function closePrivacyModal() {
       privacyBackdrop.classList.remove('open');
       document.body.style.overflow = '';
+      replayLogoVideo();
     }
 
     privacyCheckbox.addEventListener('change', () => {
@@ -764,10 +777,6 @@
     btnReopenPrivacy.addEventListener('click', () => {
       openPrivacyModal(false);
     });
-
-    const logoVideo = document.getElementById('logoVideo');
-    const sampleCanvas = document.createElement('canvas');
-    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
 
     function syncPageBgWithVideo() {
       if (!logoVideo.videoWidth || !logoVideo.videoHeight) return;
@@ -817,14 +826,6 @@
       logoVideo.pause();
       logoVideo.currentTime = 0;
       syncPageBgWithVideo();
-    }
-
-    function replayLogoVideo() {
-      logoVideo.currentTime = 0;
-      const playPromise = logoVideo.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {});
-      }
     }
 
     logoVideo.addEventListener('loadeddata', syncPageBgWithVideo);
