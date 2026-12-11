@@ -295,9 +295,10 @@
       border-color: var(--sicredi-dark);
     }
 
-    /* Imagem elegante antes da assinatura */
+    /* Logo clima sem caixa antes da assinatura */
     .clima-banner {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 2px 16px 0;
@@ -308,17 +309,24 @@
       max-width: 60px;
       height: auto;
       display: block;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(20, 40, 29, 0.08);
+      border-radius: 0;
+      box-shadow: none;
       pointer-events: none;
       -webkit-user-drag: none;
       -webkit-touch-callout: none;
     }
 
+    .clima-divider {
+      width: 20px;
+      height: 1px;
+      background-color: rgba(20, 83, 45, 0.32);
+      margin-top: 12px;
+    }
+
     /* Rodapé */
     .app-footer {
       text-align: center;
-      padding: 4px 16px 8px;
+      padding: 0 16px 8px;
     }
 
     .dev-signature {
@@ -484,9 +492,10 @@
       </div>
     </section>
 
-    <!-- Imagem clima.png antes da assinatura -->
+    <!-- Logo clima.png sem caixa e linha de 1/3 da largura antes da assinatura -->
     <div class="clima-banner">
       <img src="clima.png" alt="Clima de Natal" draggable="false" />
+      <div class="clima-divider" aria-hidden="true"></div>
     </div>
 
     <!-- Assinatura -->
