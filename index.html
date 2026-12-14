@@ -633,10 +633,10 @@
           id="inputMessage"
           class="form-textarea"
           rows="6"
-          maxlength="350"
+          maxlength="450"
           placeholder="Escreva sua mensagem de Natal..."
         >Que este Natal renove nossos laços e fortaleça o que fazemos juntos. Que não falte acolhimento, parceria e prosperidade para seguir construindo um novo ano com quem caminha ao nosso lado.</textarea>
-        <div class="char-counter" id="charCounter">195/350 caracteres</div>
+        <div class="char-counter" id="charCounter">195/450 caracteres</div>
       </div>
 
       <div class="form-group">
@@ -1021,7 +1021,7 @@
     function loadFromUrlParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.has('para')) inputRecipient.value = params.get('para').slice(0, 60);
-      if (params.has('msg')) inputMessage.value = params.get('msg').slice(0, 350);
+      if (params.has('msg')) inputMessage.value = params.get('msg').slice(0, 450);
       if (params.has('ass')) inputSignature.value = params.get('ass').slice(0, 90);
       if (params.has('tema') && CARD_THEMES[params.get('tema')]) {
         currentTheme = params.get('tema');
@@ -1034,7 +1034,7 @@
     }
 
     function updateCounter() {
-      charCounter.textContent = `${inputMessage.value.length}/350 caracteres`;
+      charCounter.textContent = `${inputMessage.value.length}/450 caracteres`;
     }
 
     function wrapText(ctx, text, maxWidth) {
@@ -1091,22 +1091,22 @@
       ctx.textBaseline = 'middle';
 
       const maxTextWidth = 560;
-      const topSafeY = 505;
-      const bottomSafeY = 955;
+      const topSafeY = 498;
+      const bottomSafeY = 962;
 
       let recipientFontSize = 31;
       let msgFontSize = 30;
       let sigFontSize = 27;
       let lineHeight = 42;
-      let sigLineHeight = 34;
-      let msgStartOffset = 52;
-      let sigGapBefore = 18;
+      let sigLineHeight = 33;
+      let msgStartOffset = 50;
+      let sigGapBefore = 16;
 
       let messageLines = [];
       let signatureLines = [];
       let totalBlockHeight = 0;
 
-      for (let step = 0; step < 6; step++) {
+      for (let step = 0; step < 8; step++) {
         ctx.font = `400 ${msgFontSize}px "Lora", Georgia, serif`;
         messageLines = wrapText(ctx, message, maxTextWidth);
 
@@ -1123,19 +1123,19 @@
           break;
         }
 
-        recipientFontSize = Math.max(26, recipientFontSize - 1);
-        msgFontSize = Math.max(23, msgFontSize - 1.4);
-        sigFontSize = Math.max(22, sigFontSize - 1);
-        lineHeight = Math.max(32, Math.round(lineHeight * 0.92));
-        sigLineHeight = Math.max(27, Math.round(sigLineHeight * 0.92));
-        msgStartOffset = Math.max(40, msgStartOffset - 2);
-        sigGapBefore = Math.max(12, sigGapBefore - 1);
+        recipientFontSize = Math.max(24, recipientFontSize - 1);
+        msgFontSize = Math.max(20, msgFontSize - 1.3);
+        sigFontSize = Math.max(20, sigFontSize - 1);
+        lineHeight = Math.max(28, Math.round(lineHeight * 0.92));
+        sigLineHeight = Math.max(24, Math.round(sigLineHeight * 0.92));
+        msgStartOffset = Math.max(36, msgStartOffset - 2);
+        sigGapBefore = Math.max(10, sigGapBefore - 1);
       }
 
       const idealCenterY = themeCfg.textCenterY || 725;
       let startY = idealCenterY - totalBlockHeight / 2;
 
-      if (totalBlockHeight > 340) {
+      if (totalBlockHeight > 330) {
         startY = topSafeY;
       } else {
         startY = Math.max(topSafeY, Math.min(startY, bottomSafeY - totalBlockHeight));
