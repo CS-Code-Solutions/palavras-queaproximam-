@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Palavras que Aproximam — Sicredi</title>
+  <link rel="icon" type="image/png" href="bola.png" />
+  <link rel="apple-touch-icon" href="bola.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #EFE7D4;
+      --bg-card: #FFFFFF;
+      --text-primary: #1F2937;
+      --text-secondary: #5C6470;
+      --sicredi-green: #3FA110;
+      --sicredi-dark: #14532D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 36px;
+      -webkit-touch-callout: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cabeçalho com vídeo de logo (logo.mp4) ocupando o topo sem bordas */
+    .header-logo-only {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      mask-image: none;
+      -webkit-mask-image: none;
+      clip-path: none;
+    }
+
+    .header-logo-video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      border: none;
+      border-radius: 0;
+      mask-image: none;
+      -webkit-mask-image: none;
+      clip-path: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Cards Principais */
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin: 0 16px;
+      box-shadow: 0 4px 20px rgba(20, 40, 29, 0.05);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #18221D;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Aviso de envio entre colegas de equipe */
+    .team-notice {
+      background: #F4F8F5;
+      border-left: 3.5px solid var(--sicredi-dark);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: #1E2923;
+    }
+
+    /* Formulário */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #27322C;
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      color: #18221D;
+      background: #FFFFFF;
+      border: 1.5px solid #D5D2C8;
+      border-radius: 12px;
+      padding: 13px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    /* Libera seleção e cópia exclusivamente no campo Sua mensagem de Natal */
+    #inputMessage {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #8A929E;
+      opacity: 1;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--sicredi-green);
+      box-shadow: 0 0 0 3px rgba(63, 161, 16, 0.14);
+    }
+
+    .form-textarea {
+      min-height: 185px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #7A828E;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grade 2x2 (2 pares) com miniaturas reais das 4 imagens */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .theme-option {
+      background: #F8F6F0;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 9px 9px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-option.active {
+      border-color: var(--sicredi-dark);
+      background: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(11, 59, 36, 0.14);
+    }
+
+    .theme-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 9px;
+      overflow: hidden;
+      background-color: #E8E4D8;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    .theme-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #27322C;
+      text-align: center;
+    }
+
+    /* Prévia do Cartão */
+    .preview-wrapper {
+      background: #F7F4EC;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    #cardCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(10, 35, 20, 0.16);
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Botões de Ação */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--sicredi-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+      background-color: #0B3B24;
+    }
+
+    .btn-primary:disabled {
+      background-color: #9AA89F;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: #FFFFFF;
+      color: var(--sicredi-dark);
+      border: 1.5px solid #C8D3CD;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F4F7F5;
+      border-color: var(--sicredi-dark);
+    }
+
+    /* Logo clima e frase lado a lado antes da assinatura */
+    .clima-banner {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      margin-bottom: -6px;
+    }
+
+    .clima-banner img {
+      width: 60px;
+      max-width: 60px;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+      border-radius: 0;
+      box-shadow: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    .clima-text {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--sicredi-dark);
+      line-height: 1.35;
+    }
+
+    /* Rodapé */
+    .app-footer {
+      text-align: center;
+      padding: 0 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-legal-links {
+      font-size: 0.78rem;
+      color: #4B5563;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-legal-links a,
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sicredi-dark);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-legal-links a:hover,
+    .footer-legal-links button:hover {
+      text-decoration: underline;
+    }
+
+    .dev-signature {
+      font-size: 0.78rem;
+      color: #6B7280;
+    }
+
+    .dev-signature a {
+      color: var(--sicredi-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .dev-signature a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal Flutuante de Política de Privacidade e Uso Responsável */
+    .privacy-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 29, 21, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .privacy-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .privacy-modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 48px rgba(10, 28, 18, 0.28);
+      border: 1px solid #E5DFD0;
+      transform: translateY(14px);
+      transition: transform 0.25s ease;
+    }
+
+    .privacy-backdrop.open .privacy-modal {
+      transform: translateY(0);
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EEF6EA;
+      color: var(--sicredi-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .privacy-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #18221D;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .privacy-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .privacy-box {
+      background: #F9F6EE;
+      border: 1px solid #E7E1D2;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #26312B;
+    }
+
+    .privacy-box p {
+      line-height: 1.5;
+    }
+
+    .privacy-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F4F8F5;
+      border: 1px solid #C9DDD0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: var(--sicredi-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .privacy-link-card:hover {
+      background: #E8F2EB;
+      border-color: var(--sicredi-dark);
+    }
+
+    .privacy-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .privacy-check-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--sicredi-dark);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .privacy-check-label {
+      font-size: 0.84rem;
+      color: #1F2937;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .privacy-check-label a {
+      color: var(--sicredi-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #14532D;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Janela Flutuante de Política de Privacidade e Uso Responsável -->
+  <div class="privacy-backdrop" id="privacyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="privacy-modal">
+      <div class="privacy-badge">Privacidade e Uso Responsável</div>
+      <h2 class="privacy-title" id="privacyModalTitle">Política de Privacidade e Termos de Conduta</h2>
+      <p class="privacy-subtitle">Antes de criar ou compartilhar seu cartão virtual, leia e aceite os termos abaixo.</p>
+
+      <div class="privacy-box">
+        <p>
+          <strong>Uso respeitoso obrigatório:</strong> O <strong>Sicredi</strong>, o <strong>Grupo Clima</strong> e a <strong>CS Code Solutions</strong> não se responsabilizam nem compactuam com mensagens ofensivas, difamatórias, discriminatórias, abusivas ou quaisquer outras formas de ofensa, e repudiam veementemente qualquer utilização desta página para tais fins.
+        </p>
+        <p>
+          <strong>Privacidade (LGPD):</strong> As informações inseridas no cartão são processadas no seu navegador para gerar a arte e o compartilhamento escolhido por você, sem coleta abusiva de dados pessoais.
+        </p>
+      </div>
+
+      <a href="politica-de-privacidade.html" class="privacy-link-card" target="_blank" rel="noopener noreferrer">
+        <span>Ler Política de Privacidade completa</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <label class="privacy-check-row" for="privacyAcceptCheckbox">
+        <input type="checkbox" id="privacyAcceptCheckbox" />
+        <span class="privacy-check-label">
+          Li e concordo com a <a href="politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e declaro ciência de que mensagens ofensivas ou o uso indevido da plataforma são repudiados e de inteira responsabilidade de quem os pratica.
+        </span>
+      </label>
+
+      <button type="button" class="btn-primary" id="btnAcceptPrivacy" disabled>
+        Aceitar e continuar
+      </button>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <!-- Cabeçalho com logo.mp4 -->
+    <header class="header-logo-only">
+      <video
+        id="logoVideo"
+        src="logo.mp4"
+        class="header-logo-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        aria-label="Palavras que Aproximam — Sicredi"
+      ></video>
+    </header>
+
+    <!-- Etapa 1: Formulário e Escolha de Modelo (4 cartões em 2 pares com miniaturas) -->
+    <section class="section-card">
+      <h2 class="section-title">Escreva seu cartão</h2>
+      <p class="section-desc">Preencha os campos abaixo. Seu cartão é atualizado abaixo em tempo real.</p>
+
+      <div class="team-notice">
+        <strong>Aviso importante:</strong> Este cartão é direcionado para envio exclusivamente entre colegas de equipe.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inputRecipient">Para quem é a mensagem?</label>
+        <input
+          type="text"
+          id="inputRecipient"
+          class="form-input"
+          maxlength="60"
+          value=""
+          placeholder="Alguém especial"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inputMessage">Sua mensagem de Natal</label>
+        <textarea
+          id="inputMessage"
+          class="form-textarea"
+          rows="6"
+          maxlength="350"
+          placeholder="Escreva sua mensagem de Natal..."
+        >Que este Natal renove nossos laços e fortaleça o que fazemos juntos. Que não falte acolhimento, parceria e prosperidade para seguir construindo um novo ano com quem caminha ao nosso lado.</textarea>
+        <div class="char-counter" id="charCounter">195/350 caracteres</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inputSignature">Sua assinatura</label>
+        <input
+          type="text"
+          id="inputSignature"
+          class="form-input"
+          maxlength="90"
+          value="Com carinho"
+          placeholder="Ex.: Com carinho, João"
+        />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">Escolha um modelo</label>
+        <div class="themes-grid" role="radiogroup" aria-label="Modelos de cartão">
+          <!-- Par 1 -->
+          <button type="button" class="theme-option active" data-theme="vermelho" aria-checked="true">
+            <div class="theme-thumb">
+              <img src="vermelho.jpg" alt="Cartão Vermelho" draggable="false" />
+            </div>
+            <span class="theme-name">Vermelho</span>
+          </button>
+
+          <button type="button" class="theme-option" data-theme="azul" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="azul.jpg" alt="Cartão Azul" draggable="false" />
+            </div>
+            <span class="theme-name">Azul</span>
+          </button>
+
+          <!-- Par 2 -->
+          <button type="button" class="theme-option" data-theme="verde" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="verde.jpg" alt="Cartão Verde" draggable="false" />
+            </div>
+            <span class="theme-name">Verde</span>
+          </button>
+
+          <button type="button" class="theme-option" data-theme="dourado" aria-checked="false">
+            <div class="theme-thumb">
+              <img src="dourado.jpg" alt="Cartão Dourado" draggable="false" />
+            </div>
+            <span class="theme-name">Dourado</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etapa 2: Prévia e Compartilhamento -->
+    <section class="section-card">
+      <h2 class="section-title">Seu cartão</h2>
+      <p class="section-desc">Prévia da arte que você poderá salvar e enviar.</p>
+
+      <div class="preview-wrapper">
+        <canvas id="cardCanvas" width="900" height="1200"></canvas>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn-primary" id="btnShareWhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.26h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.91 9.903 9.903 0 0 0 12.031 2Zm5.816 14.274c-.246.693-1.43 1.326-1.986 1.408-.512.076-1.158.108-1.869-.117-.432-.137-.986-.32-1.695-.626-2.982-1.287-4.929-4.291-5.078-4.49-.148-.199-1.213-1.613-1.213-3.077 0-1.464.767-2.184 1.039-2.482.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.511.247.595.841 2.054.915 2.203.074.149.124.323.025.521-.099.199-.149.323-.297.496-.149.174-.312.388-.446.521-.148.149-.303.31-.13.608.173.298.769 1.269 1.651 2.055 1.135 1.012 2.092 1.326 2.389 1.475.297.149.47.124.644-.074.173-.199.742-.867.94-1.165.198-.298.396-.248.668-.149.272.099 1.732.817 2.029.966.297.149.495.223.569.347.074.124.074.719-.172 1.412Z"/>
+          </svg>
+          Compartilhar pelo WhatsApp
+        </button>
+
+        <button type="button" class="btn-secondary" id="btnDownloadPng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Baixar imagem PNG
+        </button>
+      </div>
+    </section>
+
+    <!-- Logo clima.png e frase lado a lado antes da assinatura -->
+    <div class="clima-banner">
+      <img src="clima.png" alt="Clima de Natal" draggable="false" />
+      <p class="clima-text">Essa é uma iniciativa do grupo clima</p>
+    </div>
+
+    <!-- Assinatura -->
+    <footer class="app-footer">
+      <div class="footer-legal-links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <span aria-hidden="true">•</span>
+        <button type="button" id="btnReopenPrivacy">Aviso de Uso</button>
+        <span aria-hidden="true">•</span>
+        <button type="button" id="btnRevokePrivacy">Revogar aceite</button>
+      </div>
+      <div class="dev-signature">
+        © 2026 | Powered by <a href="https://cs-code-solutions.vercel.app/" target="_blank" rel="noopener noreferrer" draggable="false">CS Code Solutions</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRIVACY_STORAGE_KEY = 'palavras_que_aproximam_lgpd_aceite_v1';
+    const privacyBackdrop = document.getElementById('privacyModalBackdrop');
+    const privacyCheckbox = document.getElementById('privacyAcceptCheckbox');
+    const btnAcceptPrivacy = document.getElementById('btnAcceptPrivacy');
+    const btnReopenPrivacy = document.getElementById('btnReopenPrivacy');
+    const btnRevokePrivacy = document.getElementById('btnRevokePrivacy');
+
+    const logoVideo = document.getElementById('logoVideo');
+    const sampleCanvas = document.createElement('canvas');
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    function scrollToTopInstant() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function replayLogoVideo() {
+      scrollToTopInstant();
+      const startPlay = () => {
+        logoVideo.currentTime = 0;
+        const playPromise = logoVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (logoVideo.readyState >= 1) {
+        startPlay();
+      } else {
+        logoVideo.addEventListener('loadedmetadata', startPlay, { once: true });
+        logoVideo.load();
+      }
+    }
+
+    function openPrivacyModal(forceUnchecked = false) {
+      scrollToTopInstant();
+      if (forceUnchecked) {
+        privacyCheckbox.checked = false;
+        btnAcceptPrivacy.disabled = true;
+      } else {
+        btnAcceptPrivacy.disabled = !privacyCheckbox.checked;
+      }
+      privacyBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      scrollToTopInstant();
+    }
+
+    function closePrivacyModal() {
+      privacyBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      scrollToTopInstant();
+      requestAnimationFrame(() => {
+        scrollToTopInstant();
+        replayLogoVideo();
+      });
+    }
+
+    function clearPrivacyAcceptance() {
+      try {
+        localStorage.removeItem(PRIVACY_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    privacyCheckbox.addEventListener('change', () => {
+      btnAcceptPrivacy.disabled = !privacyCheckbox.checked;
+    });
+
+    btnAcceptPrivacy.addEventListener('click', () => {
+      if (!privacyCheckbox.checked) return;
+      try {
+        localStorage.setItem(PRIVACY_STORAGE_KEY, JSON.stringify({
+          aceito: true,
+          versao: '1.0',
+          dataAceite: new Date().toISOString()
+        }));
+      } catch (_) {}
+      closePrivacyModal();
+      showToast('Política de Privacidade aceita.');
+    });
+
+    btnReopenPrivacy.addEventListener('click', () => {
+      openPrivacyModal(false);
+    });
+
+    btnRevokePrivacy.addEventListener('click', () => {
+      clearPrivacyAcceptance();
+      openPrivacyModal(true);
+      showToast('Aceite redefinido.');
+    });
+
+    function syncPageBgWithVideo() {
+      if (!logoVideo.videoWidth || !logoVideo.videoHeight) return;
+      try {
+        const w = 64;
+        const h = Math.max(1, Math.round((logoVideo.videoHeight / logoVideo.videoWidth) * w));
+        sampleCanvas.width = w;
+        sampleCanvas.height = h;
+        sampleCtx.drawImage(logoVideo, 0, 0, w, h);
+
+        // Coleta pixels das bordas superior, inferior, esquerda e direita para pegar o fundo real do vídeo
+        const points = [];
+        for (let x = 0; x < w; x += 4) {
+          points.push([x, 1], [x, h - 2]);
+        }
+        for (let y = 0; y < h; y += 4) {
+          points.push([1, y], [w - 2, y]);
+        }
+
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        let count = 0;
+
+        points.forEach(([px, py]) => {
+          const d = sampleCtx.getImageData(px, py, 1, 1).data;
+          if (d[3] > 200) {
+            rSum += d[0];
+            gSum += d[1];
+            bSum += d[2];
+            count++;
+          }
+        });
+
+        if (count > 0) {
+          const r = Math.round(rSum / count);
+          const g = Math.round(gSum / count);
+          const b = Math.round(bSum / count);
+          document.documentElement.style.setProperty('--bg-page', `rgb(${r}, ${g}, ${b})`);
+        }
+      } catch (_) {
+        // Mantém a cor de fundo definida em :root caso o navegador restrinja leitura de pixel
+      }
+    }
+
+    function holdFirstFrame() {
+      logoVideo.pause();
+      logoVideo.currentTime = 0;
+      syncPageBgWithVideo();
+    }
+
+    logoVideo.addEventListener('loadeddata', syncPageBgWithVideo);
+    logoVideo.addEventListener('seeked', syncPageBgWithVideo);
+    logoVideo.addEventListener('ended', holdFirstFrame);
+    logoVideo.addEventListener('click', replayLogoVideo);
+
+    window.addEventListener('load', () => {
+      scrollToTopInstant();
+      syncPageBgWithVideo();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceReset = urlParams.get('reset-privacidade') === '1';
+      if (forceReset) {
+        clearPrivacyAcceptance();
+      }
+
+      let jaAceitou = false;
+      try {
+        const salvo = JSON.parse(localStorage.getItem(PRIVACY_STORAGE_KEY) || 'null');
+        jaAceitou = Boolean(salvo && salvo.aceito === true);
+      } catch (_) {
+        jaAceitou = false;
+      }
+
+      if (!jaAceitou || forceReset) {
+        openPrivacyModal(true);
+      } else {
+        replayLogoVideo();
+      }
+    });
+
+    const canvas = document.getElementById('cardCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const inputRecipient = document.getElementById('inputRecipient');
+    const inputMessage = document.getElementById('inputMessage');
+    const inputSignature = document.getElementById('inputSignature');
+    const charCounter = document.getElementById('charCounter');
+    const themeButtons = document.querySelectorAll('.theme-option');
+    const btnShareWhatsApp = document.getElementById('btnShareWhatsApp');
+    const btnDownloadPng = document.getElementById('btnDownloadPng');
+    const toastEl = document.getElementById('toast');
+
+    let currentTheme = 'vermelho';
+
+    // Bloqueia menu de contexto / salvar imagem em toda a página
+    document.addEventListener('contextmenu', e => {
+      e.preventDefault();
+    });
+
+    // Bloqueia arrastar imagens e elementos
+    document.addEventListener('dragstart', e => {
+      e.preventDefault();
+    });
+
+    // Bloqueia copiar/recortar fora do campo "Sua mensagem de Natal" e do modal de privacidade
+    document.addEventListener('copy', e => {
+      const active = document.activeElement;
+      const insideModal = privacyBackdrop.classList.contains('open') && privacyBackdrop.contains(active);
+      if (active !== inputMessage && !insideModal) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('cut', e => {
+      const active = document.activeElement;
+      const insideModal = privacyBackdrop.classList.contains('open') && privacyBackdrop.contains(active);
+      if (active !== inputMessage && !insideModal) {
+        e.preventDefault();
+      }
+    });
+
+    const CARD_THEMES = {
+      vermelho: {
+        name: 'Vermelho',
+        imageSrc: 'vermelho.jpg',
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      azul: {
+        name: 'Azul',
+        imageSrc: 'azul.jpg',
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      verde: {
+        name: 'Verde',
+        imageSrc: 'verde.jpg',
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      },
+      dourado: {
+        name: 'Dourado',
+        imageSrc: 'dourado.jpg',
+        fallbackBg: '#F5F1E3',
+        recipientColor: '#14532D',
+        textColor: '#1E2923',
+        signatureColor: '#14532D',
+        textCenterY: 735
+      }
+    };
+
+    const loadedImages = {};
+
+    function preloadThemeImages() {
+      Object.entries(CARD_THEMES).forEach(([key, cfg]) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImages[key] = img;
+          if (currentTheme === key) {
+            renderCard();
+          }
+        };
+        img.src = cfg.imageSrc;
+      });
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3000);
+    }
+
+    function loadFromUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('para')) inputRecipient.value = params.get('para').slice(0, 60);
+      if (params.has('msg')) inputMessage.value = params.get('msg').slice(0, 350);
+      if (params.has('ass')) inputSignature.value = params.get('ass').slice(0, 90);
+      if (params.has('tema') && CARD_THEMES[params.get('tema')]) {
+        currentTheme = params.get('tema');
+        themeButtons.forEach(btn => {
+          const active = btn.dataset.theme === currentTheme;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+      }
+    }
+
+    function updateCounter() {
+      charCounter.textContent = `${inputMessage.value.length}/350 caracteres`;
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const paragraphs = text.split('\n');
+      const lines = [];
+
+      paragraphs.forEach(paragraph => {
+        const words = paragraph.split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push('');
+          return;
+        }
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const testLine = currentLine + ' ' + words[i];
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            lines.push(currentLine);
+            currentLine = words[i];
+          }
+        }
+        lines.push(currentLine);
+      });
+
+      return lines;
+    }
+
+    function getCardData() {
+      const recipient = inputRecipient.value.trim() || 'Alguém especial';
+      const message = inputMessage.value.trim() || 'Que este Natal renove nossos laços e fortaleça o que fazemos juntos. Que não falte acolhimento, parceria e prosperidade para seguir construindo um novo ano com quem caminha ao nosso lado.';
+      const signature = inputSignature.value.trim() || 'Com carinho';
+      return { recipient, message, signature };
+    }
+
+    function renderCard() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const themeCfg = CARD_THEMES[currentTheme] || CARD_THEMES.vermelho;
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (loadedImages[currentTheme]) {
+        ctx.drawImage(loadedImages[currentTheme], 0, 0, width, height);
+      } else {
+        ctx.fillStyle = themeCfg.fallbackBg;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      const { recipient, message, signature } = getCardData();
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const maxTextWidth = 600;
+
+      ctx.font = '400 31px "Lora", Georgia, serif';
+      const messageLines = wrapText(ctx, message, maxTextWidth);
+      const lineHeight = 45;
+
+      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
+      const signatureLines = wrapText(ctx, signature, 560);
+      const signatureLineHeight = 38;
+
+      const totalBlockHeight =
+        50 +
+        messageLines.length * lineHeight +
+        22 +
+        signatureLines.length * signatureLineHeight;
+
+      const centerAnchorY = themeCfg.textCenterY || 735;
+      let startY = centerAnchorY - totalBlockHeight / 2;
+
+      if (startY < 530) startY = 530;
+
+      // 1. Destinatário
+      ctx.font = '700 32px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.recipientColor;
+      ctx.fillText(`Para ${recipient},`, width / 2, startY);
+
+      // 2. Mensagem
+      ctx.font = '400 31px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.textColor;
+      let cursorY = startY + 58;
+      messageLines.forEach(line => {
+        ctx.fillText(line, width / 2, cursorY);
+        cursorY += lineHeight;
+      });
+
+      // 3. Assinatura
+      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
+      ctx.fillStyle = themeCfg.signatureColor;
+      cursorY += 18;
+      signatureLines.forEach(line => {
+        ctx.fillText(line, width / 2, cursorY);
+        cursorY += signatureLineHeight;
+      });
+
+      ctx.restore();
+    }
+
+    [inputRecipient, inputMessage, inputSignature].forEach(el => {
+      el.addEventListener('input', () => {
+        updateCounter();
+        renderCard();
+      });
+    });
+
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        themeButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+        currentTheme = btn.dataset.theme;
+        renderCard();
+      });
+    });
+
+    btnDownloadPng.addEventListener('click', () => {
+      renderCard();
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'cartao-natal-sicredi.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Cartão PNG salvo com sucesso!');
+      }, 'image/png');
+    });
+
+    btnShareWhatsApp.addEventListener('click', () => {
+      renderCard();
+
+      const { recipient, message, signature } = getCardData();
+      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}`;
+      const encodedText = encodeURIComponent(whatsappCaption);
+
+      canvas.toBlob(async blob => {
+        if (blob) {
+          const file = new File([blob], 'cartao-natal-sicredi.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'Palavras que Aproximam',
+                text: whatsappCaption
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const webWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
+        if (isMobile) {
+          window.location.href = `whatsapp://send?text=${encodedText}`;
+          setTimeout(() => {
+            window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
+          }, 700);
+        } else {
+          window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
+        }
+      }, 'image/png');
+    });
+
+    loadFromUrlParams();
+    updateCounter();
+    preloadThemeImages();
+    document.fonts.ready.then(() => {
+      renderCard();
+    });
+    renderCard();
+  </script>
+</body>
+</html>
