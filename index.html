@@ -1148,7 +1148,7 @@
       }, 'image/png');
     });
 
-    btnShareWhatsApp.addEventListener('click', async () => {
+    btnShareWhatsApp.addEventListener('click', () => {
       renderCard();
 
       const { recipient, message, signature } = getCardData();
@@ -1159,28 +1159,19 @@
       shareUrl.searchParams.set('ass', signature);
       shareUrl.searchParams.set('tema', currentTheme);
 
-      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}`;
+      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`;
+      const encodedText = encodeURIComponent(whatsappCaption);
+      const webWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
 
-      canvas.toBlob(async blob => {
-        if (!blob) return;
-        const file = new File([blob], 'cartao-natal-sicredi.png', { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              files: [file],
-              title: 'Palavras que Aproximam',
-              text: whatsappCaption
-            });
-            return;
-          } catch (err) {
-            if (err.name === 'AbortError') return;
-          }
-        }
-
-        const waText = encodeURIComponent(`${whatsappCaption}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`);
-        window.open(`https://api.whatsapp.com/send?text=${waText}`, '_blank', 'noopener,noreferrer');
-      }, 'image/png');
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = `whatsapp://send?text=${encodedText}`;
+        setTimeout(() => {
+          window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
+        }, 700);
+      } else {
+        window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
+      }
     });
 
     loadFromUrlParams();
