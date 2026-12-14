@@ -712,6 +712,8 @@
         <a href="politica-de-privacidade.html">Política de Privacidade</a>
         <span aria-hidden="true">•</span>
         <button type="button" id="btnReopenPrivacy">Aviso de Uso</button>
+        <span aria-hidden="true">•</span>
+        <button type="button" id="btnRevokePrivacy">Revogar aceite</button>
       </div>
       <div class="dev-signature">
         © 2026 | Powered by <a href="https://cs-code-solutions.vercel.app/" target="_blank" rel="noopener noreferrer" draggable="false">CS Code Solutions</a>
@@ -727,6 +729,7 @@
     const privacyCheckbox = document.getElementById('privacyAcceptCheckbox');
     const btnAcceptPrivacy = document.getElementById('btnAcceptPrivacy');
     const btnReopenPrivacy = document.getElementById('btnReopenPrivacy');
+    const btnRevokePrivacy = document.getElementById('btnRevokePrivacy');
 
     const logoVideo = document.getElementById('logoVideo');
     const sampleCanvas = document.createElement('canvas');
@@ -757,6 +760,12 @@
       replayLogoVideo();
     }
 
+    function clearPrivacyAcceptance() {
+      try {
+        localStorage.removeItem(PRIVACY_STORAGE_KEY);
+      } catch (_) {}
+    }
+
     privacyCheckbox.addEventListener('change', () => {
       btnAcceptPrivacy.disabled = !privacyCheckbox.checked;
     });
@@ -776,6 +785,12 @@
 
     btnReopenPrivacy.addEventListener('click', () => {
       openPrivacyModal(false);
+    });
+
+    btnRevokePrivacy.addEventListener('click', () => {
+      clearPrivacyAcceptance();
+      openPrivacyModal(true);
+      showToast('Aceite redefinido.');
     });
 
     function syncPageBgWithVideo() {
@@ -840,6 +855,12 @@
         playPromise.catch(() => {});
       }
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceReset = urlParams.get('reset-privacidade') === '1';
+      if (forceReset) {
+        clearPrivacyAcceptance();
+      }
+
       let jaAceitou = false;
       try {
         const salvo = JSON.parse(localStorage.getItem(PRIVACY_STORAGE_KEY) || 'null');
@@ -848,7 +869,7 @@
         jaAceitou = false;
       }
 
-      if (!jaAceitou) {
+      if (!jaAceitou || forceReset) {
         openPrivacyModal(true);
       }
     });
