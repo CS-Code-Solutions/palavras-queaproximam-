@@ -1152,26 +1152,37 @@
       renderCard();
 
       const { recipient, message, signature } = getCardData();
-
-      const shareUrl = new URL(window.location.href.split('?')[0]);
-      shareUrl.searchParams.set('para', recipient);
-      shareUrl.searchParams.set('msg', message);
-      shareUrl.searchParams.set('ass', signature);
-      shareUrl.searchParams.set('tema', currentTheme);
-
-      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}\n\nVeja seu cartão personalizado:\n${shareUrl.toString()}`;
+      const whatsappCaption = `💌 Palavras que Aproximam\n\nPara ${recipient},\n\n${message}\n\n${signature}`;
       const encodedText = encodeURIComponent(whatsappCaption);
-      const webWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
 
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (isMobile) {
-        window.location.href = `whatsapp://send?text=${encodedText}`;
-        setTimeout(() => {
+      canvas.toBlob(async blob => {
+        if (blob) {
+          const file = new File([blob], 'cartao-natal-sicredi.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'Palavras que Aproximam',
+                text: whatsappCaption
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const webWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
+        if (isMobile) {
+          window.location.href = `whatsapp://send?text=${encodedText}`;
+          setTimeout(() => {
+            window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
+          }, 700);
+        } else {
           window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
-        }, 700);
-      } else {
-        window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
-      }
+        }
+      }, 'image/png');
     });
 
     loadFromUrlParams();
