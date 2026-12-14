@@ -1090,48 +1090,84 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const maxTextWidth = 600;
+      const maxTextWidth = 560;
+      const topSafeY = 505;
+      const bottomSafeY = 955;
 
-      ctx.font = '400 31px "Lora", Georgia, serif';
-      const messageLines = wrapText(ctx, message, maxTextWidth);
-      const lineHeight = 45;
+      let recipientFontSize = 31;
+      let msgFontSize = 30;
+      let sigFontSize = 27;
+      let lineHeight = 42;
+      let sigLineHeight = 34;
+      let msgStartOffset = 52;
+      let sigGapBefore = 18;
 
-      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
-      const signatureLines = wrapText(ctx, signature, 560);
-      const signatureLineHeight = 38;
+      let messageLines = [];
+      let signatureLines = [];
+      let totalBlockHeight = 0;
 
-      const totalBlockHeight =
-        50 +
-        messageLines.length * lineHeight +
-        22 +
-        signatureLines.length * signatureLineHeight;
+      for (let step = 0; step < 6; step++) {
+        ctx.font = `400 ${msgFontSize}px "Lora", Georgia, serif`;
+        messageLines = wrapText(ctx, message, maxTextWidth);
 
-      const centerAnchorY = themeCfg.textCenterY || 735;
-      let startY = centerAnchorY - totalBlockHeight / 2;
+        ctx.font = `italic 400 ${sigFontSize}px "Lora", Georgia, serif`;
+        signatureLines = wrapText(ctx, signature, 520);
 
-      if (startY < 530) startY = 530;
+        totalBlockHeight =
+          msgStartOffset +
+          messageLines.length * lineHeight +
+          sigGapBefore +
+          signatureLines.length * sigLineHeight;
+
+        if (totalBlockHeight <= bottomSafeY - topSafeY) {
+          break;
+        }
+
+        recipientFontSize = Math.max(26, recipientFontSize - 1);
+        msgFontSize = Math.max(23, msgFontSize - 1.4);
+        sigFontSize = Math.max(22, sigFontSize - 1);
+        lineHeight = Math.max(32, Math.round(lineHeight * 0.92));
+        sigLineHeight = Math.max(27, Math.round(sigLineHeight * 0.92));
+        msgStartOffset = Math.max(40, msgStartOffset - 2);
+        sigGapBefore = Math.max(12, sigGapBefore - 1);
+      }
+
+      const idealCenterY = themeCfg.textCenterY || 725;
+      let startY = idealCenterY - totalBlockHeight / 2;
+
+      if (totalBlockHeight > 340) {
+        startY = topSafeY;
+      } else {
+        startY = Math.max(topSafeY, Math.min(startY, bottomSafeY - totalBlockHeight));
+      }
 
       // 1. Destinatário
-      ctx.font = '700 32px "Lora", Georgia, serif';
+      ctx.font = `700 ${recipientFontSize}px "Lora", Georgia, serif`;
       ctx.fillStyle = themeCfg.recipientColor;
       ctx.fillText(`Para ${recipient},`, width / 2, startY);
 
       // 2. Mensagem
-      ctx.font = '400 31px "Lora", Georgia, serif';
+      ctx.font = `400 ${msgFontSize}px "Lora", Georgia, serif`;
       ctx.fillStyle = themeCfg.textColor;
-      let cursorY = startY + 58;
+      let cursorY = startY + msgStartOffset;
       messageLines.forEach(line => {
-        ctx.fillText(line, width / 2, cursorY);
+        if (cursorY <= bottomSafeY - sigLineHeight * signatureLines.length - sigGapBefore) {
+          ctx.fillText(line, width / 2, cursorY);
+        }
         cursorY += lineHeight;
       });
 
       // 3. Assinatura
-      ctx.font = 'italic 400 29px "Lora", Georgia, serif';
+      ctx.font = `italic 400 ${sigFontSize}px "Lora", Georgia, serif`;
       ctx.fillStyle = themeCfg.signatureColor;
-      cursorY += 18;
+      const sigStartY = Math.min(
+        cursorY - lineHeight + sigGapBefore + sigLineHeight * 0.5,
+        bottomSafeY - sigLineHeight * signatureLines.length
+      );
+      let sigCursorY = sigStartY;
       signatureLines.forEach(line => {
-        ctx.fillText(line, width / 2, cursorY);
-        cursorY += signatureLineHeight;
+        ctx.fillText(line, width / 2, sigCursorY);
+        sigCursorY += sigLineHeight;
       });
 
       ctx.restore();
